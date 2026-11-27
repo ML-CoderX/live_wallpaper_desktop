@@ -1,0 +1,551 @@
+{
+  "mode": "all-static",
+  "duration": 300.0295782,
+  "wholeMachineCpuPercent": 0.0008679699786341587,
+  "peakWorkingSetBytes": 91156480,
+  "processes": [
+    "Stillwall.Host"
+  ],
+  "samples": [
+    {
+      "elapsed": 5.0262416,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 91156480,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 10.0334619,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 90095616,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 15.0456929,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 90071040,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 20.0686428,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 90021888,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 25.1019828,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89952256,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 30.1214316,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89915392,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 35.1317926,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89915392,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 40.1517423,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89890816,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 45.1668574,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89890816,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 50.1895646,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89890816,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 55.2154973,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89890816,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 60.2305012,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89890816,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 65.2466946,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89890816,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 70.254418,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89890816,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 75.2586737,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89890816,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 80.2828207,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89890816,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 85.295887,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89890816,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 90.3028462,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89874432,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 95.309789,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89874432,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 100.3352917,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 105.360777,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 110.3838147,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 115.409624,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 120.4289835,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 125.4447533,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 130.4708866,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 135.5016037,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 140.5246761,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 145.5502845,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 150.5732945,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 155.5960242,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 160.6254116,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 165.6501065,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 170.6720861,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 175.7012795,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 180.7230741,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 185.7417325,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 190.7611873,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 195.7862036,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 200.8119044,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 205.8299707,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 210.834236,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 215.8574303,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 220.8845616,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 225.9019719,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 230.9244528,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 235.9386309,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 240.9622413,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 245.9738321,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 251.0013101,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 256.0195725,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 261.0352527,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 89812992,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 266.0649414,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 90079232,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 271.0786838,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 90079232,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 276.0891302,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 90079232,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 281.1083556,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 90083328,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 286.1185914,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 90083328,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 291.134682,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 90083328,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 296.1652296,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 90083328,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 300.0280569,
+      "cpuSeconds": 0.03125,
+      "workingSetBytes": 90083328,
+      "gpuEnginePercent": {},
+      "processes": [
+        "Stillwall.Host"
+      ]
+    }
+  ]
+}

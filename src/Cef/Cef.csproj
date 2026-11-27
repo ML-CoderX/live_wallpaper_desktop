@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>WinExe</OutputType><UseWindowsForms>true</UseWindowsForms><AssemblyName>Stillwall.Cef</AssemblyName></PropertyGroup><ItemGroup><ProjectReference Include="../Core/Core.csproj"/><PackageReference Include="CefSharp.WinForms.NETCore" Version="156.0.300"/></ItemGroup></Project>

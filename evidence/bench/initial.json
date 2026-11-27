@@ -1,0 +1,13 @@
+{
+  "layout": "perDisplay",
+  "paused": false,
+  "coverage": 100,
+  "volume": 35,
+  "energySaver": true,
+  "displayOff": false,
+  "locked": false,
+  "desktopAttached": false,
+  "screenSaver": false,
+  "lastFault": null,
+  "outputs": []
+}

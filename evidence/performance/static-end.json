@@ -1,0 +1,27 @@
+{
+  "layout": "perDisplay",
+  "paused": false,
+  "coverage": 100,
+  "volume": 35,
+  "energySaver": true,
+  "displayOff": false,
+  "locked": false,
+  "desktopAttached": true,
+  "screenSaver": true,
+  "lastFault": null,
+  "audioCaptures": 0,
+  "hardwareCollectors": 0,
+  "outputs": [
+    {
+      "displayId": "\\\\?\\DISPLAY#CMN1521#4\u0026264e896\u00264\u0026UID8388688#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+      "itemId": "688a8e576eac41619d7f4d7735a3a8b6",
+      "reason": "energy saver",
+      "live": false,
+      "starts": 1,
+      "stops": 1,
+      "error": null,
+      "parentWindowClass": "WindowsForms10.Window.8.app.0.1f550a4_r3_ad1",
+      "covered": 0
+    }
+  ]
+}

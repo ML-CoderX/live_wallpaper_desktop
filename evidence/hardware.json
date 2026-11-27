@@ -1,0 +1,19 @@
+{
+  "cpu": {
+    "Name": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "NumberOfCores": 8,
+    "NumberOfLogicalProcessors": 12
+  },
+  "gpu": [
+    {
+      "Name": "Intel(R) UHD Graphics",
+      "DriverVersion": "32.0.101.7085"
+    },
+    {
+      "Name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "DriverVersion": "32.0.15.8157"
+    }
+  ],
+  "physicalMemoryBytes": 16852574208,
+  "windowsBuild": "10.0.26300.0"
+}

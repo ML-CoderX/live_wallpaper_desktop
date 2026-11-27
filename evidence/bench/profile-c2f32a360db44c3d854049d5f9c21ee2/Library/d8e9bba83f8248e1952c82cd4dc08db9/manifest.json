@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "title": "Tidal glass",
+  "kind": "web",
+  "entry": "index.html",
+  "preview": "preview.jpg",
+  "controls": [
+    {
+      "name": "tint",
+      "type": "color",
+      "default": "#7ae7d3",
+      "options": null,
+      "min": 0,
+      "max": 100
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "default": "1",
+      "options": null,
+      "min": 0,
+      "max": 2
+    }
+  ],
+  "signals": null,
+  "titles": {
+    "hi": "\u091C\u094D\u0935\u093E\u0930\u0940\u092F \u0915\u093E\u0901\u091A"
+  }
+}

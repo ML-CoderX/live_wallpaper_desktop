@@ -1,0 +1,63 @@
+{
+  "mode": "video-visible",
+  "duration": 12.018314,
+  "wholeMachineCpuPercent": 0.6933862157366426,
+  "peakWorkingSetBytes": 250822656,
+  "processes": [
+    "Stillwall.Host",
+    "mpv"
+  ],
+  "samples": [
+    {
+      "elapsed": 5.032419,
+      "cpuSeconds": 0.359375,
+      "workingSetBytes": 247144448,
+      "gpuEnginePercent": {
+        "3D": 5.233124602189301,
+        "LegacyOverlay": 0,
+        "": 0,
+        "VideoDecode": 11.18035095955176,
+        "Copy": 0,
+        "VideoProcessing": 0
+      },
+      "processes": [
+        "Stillwall.Host",
+        "mpv"
+      ]
+    },
+    {
+      "elapsed": 10.0684221,
+      "cpuSeconds": 0.859375,
+      "workingSetBytes": 250322944,
+      "gpuEnginePercent": {
+        "3D": 5.213534062278927,
+        "LegacyOverlay": 0,
+        "": 0,
+        "VideoDecode": 11.145963039727949,
+        "Copy": 0,
+        "VideoProcessing": 0
+      },
+      "processes": [
+        "Stillwall.Host",
+        "mpv"
+      ]
+    },
+    {
+      "elapsed": 12.0163882,
+      "cpuSeconds": 1,
+      "workingSetBytes": 250822656,
+      "gpuEnginePercent": {
+        "3D": 5.0635558232186,
+        "LegacyOverlay": 0,
+        "": 0,
+        "VideoDecode": 11.149058760893553,
+        "Copy": 0,
+        "VideoProcessing": 0
+      },
+      "processes": [
+        "Stillwall.Host",
+        "mpv"
+      ]
+    }
+  ]
+}

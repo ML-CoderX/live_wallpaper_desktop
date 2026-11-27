@@ -1,0 +1,1 @@
+{"version":1,"title":"Signal field","titles":{"hi":"ध्वनि क्षेत्र"},"kind":"web","entry":"index.html","preview":"preview.jpg","signals":["spectrum","hardware","music"],"controls":[{"name":"accent","type":"color","default":"#eab880"},{"name":"showTrack","type":"toggle","default":"true"}]}

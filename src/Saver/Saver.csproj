@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>WinExe</OutputType><AssemblyName>Stillwall.Saver</AssemblyName></PropertyGroup><ItemGroup><ProjectReference Include="../Core/Core.csproj"/><Compile Include="../Cli/Program.cs" Link="Program.cs"/></ItemGroup></Project>

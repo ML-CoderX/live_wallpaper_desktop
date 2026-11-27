@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><style>*{margin:0}canvas{display:block;width:100vw;height:100vh}body{background:#111 url(photo.jpg) center/cover}</style><canvas></canvas><script>
+const canvas=document.querySelector('canvas'),gl=canvas.getContext('webgl',{alpha:false});
+if(gl)start();
+async function start(){
+ const vs='attribute vec2 a;varying vec2 uv;void main(){uv=a*.5+.5;gl_Position=vec4(a,0,1);}';
+ const fs='precision mediump float;varying vec2 uv;uniform sampler2D photo,depth;uniform vec2 pointer,fit;void main(){vec2 st=(vec2(uv.x,1.-uv.y)-.5)*fit+.5;float d=texture2D(depth,st).r;gl_FragColor=texture2D(photo,clamp(st+(d-.5)*pointer*.035,.001,.999));}';
+ const p=gl.createProgram();
+ for(const [type,code] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){let sh=gl.createShader(type);gl.shaderSource(sh,code);gl.compileShader(sh);gl.attachShader(p,sh);}
+ gl.linkProgram(p);gl.useProgram(p);
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+ let aspect=1;
+ for(const [i,file] of ['photo.jpg','depth.png'].entries()){
+  let img=new Image;img.src=file;await img.decode();if(!i)aspect=img.width/img.height;
+  const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
+  for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.uniform1i(gl.getUniformLocation(p,i?'depth':'photo'),i);
+ }
+ let x=0,y=0,pending=false;
+ function draw(){pending=false;canvas.width=innerWidth;canvas.height=innerHeight;gl.viewport(0,0,canvas.width,canvas.height);
+  const r=innerWidth/innerHeight/aspect;gl.uniform2f(gl.getUniformLocation(p,'fit'),Math.min(1,r),Math.min(1,1/r));gl.uniform2f(gl.getUniformLocation(p,'pointer'),x,y);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+ function schedule(){if(!pending){pending=true;setTimeout(draw,34);}}
+ onresize=schedule;onpointermove=e=>{x=e.clientX/innerWidth*2-1;y=e.clientY/innerHeight*2-1;schedule()};draw();
+}
+</script>

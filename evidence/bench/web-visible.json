@@ -1,0 +1,53 @@
+{
+  "mode": "web-visible",
+  "duration": 12.0392923,
+  "wholeMachineCpuPercent": 14.8493811535524,
+  "peakWorkingSetBytes": 463970304,
+  "processes": [
+    "Stillwall.Host",
+    "msedgewebview2"
+  ],
+  "samples": [
+    {
+      "elapsed": 5.0747343,
+      "cpuSeconds": 9.203125,
+      "workingSetBytes": 442449920,
+      "processes": [
+        "Stillwall.Host",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2"
+      ]
+    },
+    {
+      "elapsed": 10.1323944,
+      "cpuSeconds": 16.96875,
+      "workingSetBytes": 463970304,
+      "processes": [
+        "Stillwall.Host",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2"
+      ]
+    },
+    {
+      "elapsed": 12.0392747,
+      "cpuSeconds": 21.453125,
+      "workingSetBytes": 421707776,
+      "processes": [
+        "Stillwall.Host",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2"
+      ]
+    }
+  ]
+}

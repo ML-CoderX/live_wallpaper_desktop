@@ -1,0 +1,20 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Stillwall" Manufacturer="Stillwall" Version="0.1.0" Scope="perUser" UpgradeCode="E6CB2B07-920B-4360-AFD3-467806EC4E92">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Stillwall is installed."/>
+    <MediaTemplate EmbedCab="yes" CompressionLevel="medium"/>
+    <StandardDirectory Id="LocalAppDataFolder"><Directory Id="LocalPrograms" Name="Programs"><Directory Id="INSTALLFOLDER" Name="Stillwall"/></Directory></StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder"><Directory Id="MenuFolder" Name="Stillwall"/></StandardDirectory>
+    <Feature Id="Desktop" Title="Stillwall" Level="1">
+      <ComponentGroupRef Id="DesktopPayload"/>
+      <Component Directory="MenuFolder" Guid="F8D6EE64-A9D2-4858-B18A-E14231CAB339">
+        <Shortcut Id="StudioLink" Name="Stillwall" Description="Manage desktop wallpapers" Target="[INSTALLFOLDER]Stillwall.exe" WorkingDirectory="INSTALLFOLDER"/>
+        <RemoveFolder Id="RemoveMenu" On="uninstall"/>
+        <RemoveFolder Id="RemoveEmptyLocalPrograms" Directory="LocalPrograms" On="uninstall"/>
+        <RegistryValue Root="HKCU" Key="Software\Stillwall" Name="Installed" Value="1" Type="integer" KeyPath="yes"/>
+      </Component>
+    </Feature>
+    <Feature Id="Chromium" Title="Optional Chromium player" Level="2">
+      <ComponentGroupRef Id="ChromiumPayload"/>
+    </Feature>
+  </Package>
+</Wix>

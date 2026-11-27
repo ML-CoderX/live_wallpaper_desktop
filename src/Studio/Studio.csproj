@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>WinExe</OutputType><AssemblyName>Stillwall</AssemblyName><UseWinUI>true</UseWinUI><WindowsPackageType>None</WindowsPackageType><WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained><Platforms>x64</Platforms><DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants></PropertyGroup>
+<ItemGroup><ProjectReference Include="../Core/Core.csproj"/><PackageReference Include="Microsoft.WindowsAppSDK" Version="1.7.250606001"/></ItemGroup>
+<ItemGroup><PackageReference Include="Microsoft.Windows.SDK.BuildTools.MSIX" Version="1.7.261119100" PrivateAssets="all"/></ItemGroup>
+</Project>

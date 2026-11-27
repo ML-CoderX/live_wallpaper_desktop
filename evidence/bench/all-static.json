@@ -1,0 +1,491 @@
+{
+  "mode": "all-static",
+  "duration": 300.0153039,
+  "wholeMachineCpuPercent": 0.8862395121905736,
+  "peakWorkingSetBytes": 104525824,
+  "processes": [
+    "Stillwall.Host"
+  ],
+  "samples": [
+    {
+      "elapsed": 5.0226965,
+      "cpuSeconds": 0.484375,
+      "workingSetBytes": 104525824,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 10.0516028,
+      "cpuSeconds": 1.015625,
+      "workingSetBytes": 104460288,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 15.0753337,
+      "cpuSeconds": 1.5625,
+      "workingSetBytes": 104452096,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 20.1088229,
+      "cpuSeconds": 2.09375,
+      "workingSetBytes": 104419328,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 25.1332994,
+      "cpuSeconds": 2.609375,
+      "workingSetBytes": 103505920,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 30.1577417,
+      "cpuSeconds": 3.15625,
+      "workingSetBytes": 104325120,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 35.1688778,
+      "cpuSeconds": 3.703125,
+      "workingSetBytes": 102670336,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 40.1742805,
+      "cpuSeconds": 4.234375,
+      "workingSetBytes": 102649856,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 45.1807873,
+      "cpuSeconds": 4.765625,
+      "workingSetBytes": 101752832,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 50.1953306,
+      "cpuSeconds": 5.40625,
+      "workingSetBytes": 102682624,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 55.2151401,
+      "cpuSeconds": 5.96875,
+      "workingSetBytes": 102711296,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 60.2411435,
+      "cpuSeconds": 6.46875,
+      "workingSetBytes": 102748160,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 65.2694011,
+      "cpuSeconds": 7.015625,
+      "workingSetBytes": 102752256,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 70.2986883,
+      "cpuSeconds": 7.5,
+      "workingSetBytes": 102776832,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 75.301768,
+      "cpuSeconds": 8.015625,
+      "workingSetBytes": 102719488,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 80.306826,
+      "cpuSeconds": 8.53125,
+      "workingSetBytes": 102752256,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 85.3269876,
+      "cpuSeconds": 9.0625,
+      "workingSetBytes": 103002112,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 90.350593,
+      "cpuSeconds": 9.5,
+      "workingSetBytes": 103002112,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 95.3782795,
+      "cpuSeconds": 10.078125,
+      "workingSetBytes": 103002112,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 100.4053032,
+      "cpuSeconds": 10.609375,
+      "workingSetBytes": 103002112,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 105.4295098,
+      "cpuSeconds": 11.15625,
+      "workingSetBytes": 103002112,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 110.4447771,
+      "cpuSeconds": 11.625,
+      "workingSetBytes": 103002112,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 115.4501936,
+      "cpuSeconds": 12.203125,
+      "workingSetBytes": 103002112,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 120.4633473,
+      "cpuSeconds": 12.671875,
+      "workingSetBytes": 103002112,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 125.4804782,
+      "cpuSeconds": 13.3125,
+      "workingSetBytes": 103002112,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 130.5053403,
+      "cpuSeconds": 13.84375,
+      "workingSetBytes": 103006208,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 135.5120032,
+      "cpuSeconds": 14.359375,
+      "workingSetBytes": 103530496,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 140.5401205,
+      "cpuSeconds": 14.890625,
+      "workingSetBytes": 103530496,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 145.5524182,
+      "cpuSeconds": 15.34375,
+      "workingSetBytes": 103538688,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 150.5695071,
+      "cpuSeconds": 15.75,
+      "workingSetBytes": 103538688,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 155.59456,
+      "cpuSeconds": 16.1875,
+      "workingSetBytes": 103575552,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 160.61694,
+      "cpuSeconds": 16.765625,
+      "workingSetBytes": 102662144,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 165.6355896,
+      "cpuSeconds": 17.34375,
+      "workingSetBytes": 103731200,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 170.6458641,
+      "cpuSeconds": 17.796875,
+      "workingSetBytes": 102809600,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 175.6717493,
+      "cpuSeconds": 18.390625,
+      "workingSetBytes": 103985152,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 180.6910802,
+      "cpuSeconds": 18.890625,
+      "workingSetBytes": 103985152,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 185.7216031,
+      "cpuSeconds": 19.484375,
+      "workingSetBytes": 103985152,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 190.7500904,
+      "cpuSeconds": 20.03125,
+      "workingSetBytes": 103985152,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 195.77515,
+      "cpuSeconds": 20.578125,
+      "workingSetBytes": 104034304,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 200.802742,
+      "cpuSeconds": 21.171875,
+      "workingSetBytes": 104034304,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 205.8326588,
+      "cpuSeconds": 21.84375,
+      "workingSetBytes": 102502400,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 210.8548077,
+      "cpuSeconds": 22.390625,
+      "workingSetBytes": 102502400,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 215.8801681,
+      "cpuSeconds": 22.96875,
+      "workingSetBytes": 103424000,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 220.9025341,
+      "cpuSeconds": 23.453125,
+      "workingSetBytes": 103424000,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 225.9341887,
+      "cpuSeconds": 24.046875,
+      "workingSetBytes": 103424000,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 230.9568344,
+      "cpuSeconds": 24.546875,
+      "workingSetBytes": 103424000,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 235.9649143,
+      "cpuSeconds": 25.0625,
+      "workingSetBytes": 103456768,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 240.9733307,
+      "cpuSeconds": 25.609375,
+      "workingSetBytes": 103636992,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 245.9790786,
+      "cpuSeconds": 26.15625,
+      "workingSetBytes": 103636992,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 251.0061902,
+      "cpuSeconds": 26.703125,
+      "workingSetBytes": 103636992,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 256.0304165,
+      "cpuSeconds": 27.109375,
+      "workingSetBytes": 103636992,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 261.0458483,
+      "cpuSeconds": 27.65625,
+      "workingSetBytes": 103636992,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 266.0711257,
+      "cpuSeconds": 28.140625,
+      "workingSetBytes": 102723584,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 271.0912284,
+      "cpuSeconds": 28.765625,
+      "workingSetBytes": 103866368,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 276.1113376,
+      "cpuSeconds": 29.359375,
+      "workingSetBytes": 103145472,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 281.1329538,
+      "cpuSeconds": 29.921875,
+      "workingSetBytes": 103145472,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 286.1521298,
+      "cpuSeconds": 30.4375,
+      "workingSetBytes": 103153664,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 291.1734289,
+      "cpuSeconds": 30.953125,
+      "workingSetBytes": 103161856,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 296.1922687,
+      "cpuSeconds": 31.484375,
+      "workingSetBytes": 103161856,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    },
+    {
+      "elapsed": 300.0152969,
+      "cpuSeconds": 31.90625,
+      "workingSetBytes": 103161856,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    }
+  ]
+}

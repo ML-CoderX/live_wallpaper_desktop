@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><style>*{box-sizing:border-box}body{margin:0;overflow:hidden;color:#eadfce;background:#162322;font:16px 'Segoe UI',sans-serif}canvas{display:block;width:100vw;height:100vh}footer{position:fixed;bottom:8%;left:8%;font-size:clamp(16px,2vw,32px)}small{font-size:.6em;display:block;opacity:.65;margin-top:.4em}</style><canvas></canvas><footer><span></span><small></small></footer><script>
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),footer=document.querySelector('footer');
+let bands=[],accent='#eab880',cpu=0,frame=false;
+function draw(){frame=false;const w=canvas.width,h=canvas.height;const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#152827');bg.addColorStop(1,'#20292d');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ const gap=w*.82/64;ctx.fillStyle=accent;
+ for(let i=0;i<64;i++){const rise=Math.min(.4,Math.pow(bands[i]||0,.55)*1.8);const height=h*(.013+.036*Math.pow(Math.sin(i*.09),2)+rise);ctx.globalAlpha=.35+.5*i/63;ctx.fillRect(w*.09+i*gap,h*.53-height*.5,Math.max(2,gap*.42),height);}
+ ctx.globalAlpha=.4;ctx.fillRect(w*.09,h*.67,w*.82*Math.max(0,Math.min(cpu,1)),1);ctx.globalAlpha=1;}
+function schedule(){if(!frame){frame=true;setTimeout(draw,34);}}
+function resize(){canvas.width=Math.min(1280,innerWidth);canvas.height=canvas.width*innerHeight/innerWidth;schedule();}
+onresize=resize;resize();
+const api=window.wallpaper;
+api?.on('spectrum',v=>{bands=v;schedule()});api?.on('hardware',v=>{cpu=v.cpu;schedule()});
+api?.on('music',m=>{footer.firstElementChild.textContent=m.title||'';footer.lastElementChild.textContent=m.artist||'';});
+api?.on('property',p=>{if(p.name==='accent')accent=p.value;if(p.name==='showTrack')footer.hidden=!p.value;schedule();});
+</script>

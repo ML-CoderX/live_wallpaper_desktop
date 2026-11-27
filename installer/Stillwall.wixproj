@@ -1,0 +1,4 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+<PropertyGroup><OutputName>Stillwall-x64</OutputName><InstallerPlatform>x64</InstallerPlatform><OutputType>Package</OutputType></PropertyGroup>
+<ItemGroup><Compile Include="../.build/Payload.wxs"/></ItemGroup>
+</Project>

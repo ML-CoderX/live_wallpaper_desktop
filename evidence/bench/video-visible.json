@@ -1,0 +1,38 @@
+{
+  "mode": "video-visible",
+  "duration": 12.0250682,
+  "wholeMachineCpuPercent": 3.887278683204375,
+  "peakWorkingSetBytes": 150491136,
+  "processes": [
+    "Stillwall.Host",
+    "mpv"
+  ],
+  "samples": [
+    {
+      "elapsed": 5.0561913,
+      "cpuSeconds": 3,
+      "workingSetBytes": 145436672,
+      "processes": [
+        "Stillwall.Host",
+        "mpv"
+      ]
+    },
+    {
+      "elapsed": 10.0862875,
+      "cpuSeconds": 5.125,
+      "workingSetBytes": 150491136,
+      "processes": [
+        "Stillwall.Host",
+        "mpv"
+      ]
+    },
+    {
+      "elapsed": 12.0250523,
+      "cpuSeconds": 5.609375,
+      "workingSetBytes": 80658432,
+      "processes": [
+        "Stillwall.Host"
+      ]
+    }
+  ]
+}

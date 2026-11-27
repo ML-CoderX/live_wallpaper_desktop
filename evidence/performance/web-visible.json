@@ -1,0 +1,78 @@
+{
+  "mode": "web-visible",
+  "duration": 12.0597786,
+  "wholeMachineCpuPercent": 1.975834365649134,
+  "peakWorkingSetBytes": 456085504,
+  "processes": [
+    "Stillwall.Host",
+    "msedgewebview2"
+  ],
+  "samples": [
+    {
+      "elapsed": 5.0517665,
+      "cpuSeconds": 1.53125,
+      "workingSetBytes": 436203520,
+      "gpuEnginePercent": {
+        "3D": 3.8010636299906904,
+        "LegacyOverlay": 0,
+        "": 0,
+        "VideoDecode": 0,
+        "Copy": 0,
+        "VideoProcessing": 0
+      },
+      "processes": [
+        "Stillwall.Host",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2"
+      ]
+    },
+    {
+      "elapsed": 10.1492787,
+      "cpuSeconds": 2.421875,
+      "workingSetBytes": 449634304,
+      "gpuEnginePercent": {
+        "3D": 3.7995629537428646,
+        "LegacyOverlay": 0,
+        "": 0,
+        "VideoDecode": 0,
+        "Copy": 0,
+        "VideoProcessing": 0
+      },
+      "processes": [
+        "Stillwall.Host",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2"
+      ]
+    },
+    {
+      "elapsed": 12.0584293,
+      "cpuSeconds": 2.859375,
+      "workingSetBytes": 456085504,
+      "gpuEnginePercent": {
+        "3D": 4.09826089506716,
+        "LegacyOverlay": 0,
+        "": 0,
+        "VideoDecode": 0,
+        "Copy": 0,
+        "VideoProcessing": 0
+      },
+      "processes": [
+        "Stillwall.Host",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2",
+        "msedgewebview2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "layout": "perDisplay",
+  "paused": false,
+  "coverage": 100,
+  "volume": 35,
+  "energySaver": false,
+  "displayOff": false,
+  "locked": false,
+  "desktopAttached": true,
+  "screenSaver": false,
+  "lastFault": null,
+  "audioCaptures": 0,
+  "hardwareCollectors": 0,
+  "outputs": [
+    {
+      "displayId": "\\\\?\\DISPLAY#CMN1521#4\u0026264e896\u00264\u0026UID8388688#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+      "itemId": "ce6eb970c4574dc5a379c81b3194ccc4",
+      "reason": "covered",
+      "live": false,
+      "starts": 0,
+      "stops": 0,
+      "error": null,
+      "parentWindowClass": "Progman",
+      "covered": 1
+    }
+  ]
+}

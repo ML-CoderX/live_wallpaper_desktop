@@ -1,0 +1,1 @@
+{"version":1,"title":"Tidal glass","kind":"web","entry":"index.html","preview":"preview.jpg","titles":{"hi":"ज्वारीय काँच"},"controls":[{"name":"tint","type":"color","default":"#7ae7d3"},{"name":"speed","type":"number","min":0,"max":2,"default":"1"}]}

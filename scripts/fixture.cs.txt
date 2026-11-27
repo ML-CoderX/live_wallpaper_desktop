@@ -1,0 +1,11 @@
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+class Fixture : Form
+{
+    int offset;
+    [STAThread] static void Main() { Application.Run(new Fixture()); }
+    public Fixture() { Text="Stillwall test application"; DoubleBuffered=true; var timer=new Timer{Interval=80}; timer.Tick += delegate{offset=(offset+3)%120;Invalidate();};timer.Start(); }
+    protected override void OnPaint(PaintEventArgs e){e.Graphics.Clear(Color.DarkSlateBlue);e.Graphics.FillEllipse(Brushes.Gold,offset,18,90,90);}
+}
+
