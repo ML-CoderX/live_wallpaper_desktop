@@ -1,0 +1,41 @@
+{
+  "mpv playback and full-resolution capture": {
+    "passed": true
+  },
+  "vlc saver cycle": {
+    "passed": true
+  },
+  "mpv saver cycle": {
+    "passed": true
+  },
+  "cef capture and saver cycle": {
+    "passed": true
+  },
+  "webview2 capture and saver cycle": {
+    "passed": true
+  },
+  "record live, static, live": {
+    "passed": true
+  },
+  "offline depth generation": {
+    "passed": true
+  },
+  "still picture saver lifecycle": {
+    "passed": true
+  },
+  "animated GIF saver lifecycle": {
+    "passed": true
+  },
+  "animated WebP saver lifecycle": {
+    "passed": true
+  },
+  "windowed application saver lifecycle": {
+    "passed": true
+  },
+  "reactive wallpaper releases collectors": {
+    "passed": true
+  },
+  "desktop attachment and two tiled opaque windows": {
+    "passed": true
+  }
+}
