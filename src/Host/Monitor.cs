@@ -16,8 +16,8 @@ sealed class MonitorWindow : NativeWindow, IDisposable
     public event Action<int,Point,int>? Mouse;
     public event Action<int,int>? Key;
     public event Action? SaverDismiss;
-    bool legacy,energy,gotEnergy,off,locked;
-    public bool Saver=>legacy||energy||!gotEnergy;
+    bool legacy,energy,off,locked;
+    public bool Saver=>legacy||energy;
     public bool Off=>off;
     public bool Locked=>locked;
     public bool SavingScreen {get;set;}
@@ -30,15 +30,15 @@ sealed class MonitorWindow : NativeWindow, IDisposable
     public MonitorWindow()
     {
         CreateHandle(new CreateParams{Caption="Stillwall event receiver"});
-        legacy=Win.GetSystemPowerStatus(out var p)&&p.Saver==1;
+        // Some builds accept the modern GUID without sending an initial value.
+        // Use the power snapshot until Windows delivers a change notification.
+        legacy=!Win.GetSystemPowerStatus(out var p)||p.Saver==1;
         if(WTSQuerySessionInformation(0,-1,25,out var data,out var bytes)){
             try{locked=bytes>=20&&Marshal.ReadInt32(data)==1&&Marshal.ReadInt32(data,16)==0;}
             finally{WTSFreeMemory(data);}
         }
-        gotEnergy=!OperatingSystem.IsWindowsVersionAtLeast(10,0,26100);
         foreach(var guid in new[]{LegacySaver,EnergySaver,DisplayState,new Guid("5d3e9a59-e9d5-4b00-a6bd-ff34ff516548")}){
             var g=guid;var n=Win.RegisterPowerSettingNotification(Handle,ref g,0);if(n!=0)registrations.Add(n);
-            else if(g==EnergySaver)gotEnergy=true;
         }
         Win.WTSRegisterSessionNotification(Handle,0);
         callback=OnWinEvent;
@@ -105,7 +105,7 @@ sealed class MonitorWindow : NativeWindow, IDisposable
             var guid=Marshal.PtrToStructure<Guid>(m.LParam);
             if(Marshal.ReadInt32(m.LParam,16)>=4){
                 int state=Marshal.ReadInt32(m.LParam,20);
-                if(guid==LegacySaver)legacy=state!=0;else if(guid==EnergySaver){energy=state!=0;gotEnergy=true;}
+                if(guid==LegacySaver)legacy=state!=0;else if(guid==EnergySaver)energy=state!=0;
                 else if(guid==DisplayState)off=state==0;
                 Changed?.Invoke();
             }

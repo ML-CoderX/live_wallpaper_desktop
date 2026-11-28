@@ -99,6 +99,28 @@ sealed class StudioWindow:Window
         return await d.ShowAsync()==ContentDialogResult.Primary;
     }
     void Init(object picker)=>InitializeWithWindow.Initialize(picker,WindowNative.GetWindowHandle(this));
+    sealed record DialogOwner(nint Handle):System.Windows.Forms.IWin32Window;
+    Task<string[]> PickMedia(bool videoOnly)
+    {
+        string videos=string.Join(";",Library.VideoExtensions.Select(ext=>"*"+ext));
+        string supported=videos+";*.wallpack;*.jpg;*.jpeg;*.bmp;*.png;*.html;*.htm;*.exe";
+        var title=videoOnly?T("Set video wallpaper","वीडियो वॉलपेपर लगाएँ"):T("Import files","फ़ाइलें जोड़ें");
+        var owner=new DialogOwner(WindowNative.GetWindowHandle(this));
+        var selection=new TaskCompletionSource<string[]>(TaskCreationOptions.RunContinuationsAsynchronously);
+        // Give the shell picker its own STA message pump while WinUI handles activation and accessibility.
+        var thread=new Thread(()=>{
+            try{
+                using var picker=new System.Windows.Forms.OpenFileDialog{
+                    Title=title,Filter=videoOnly?$"Video files|{videos}":$"Wallpaper files|{supported}|Video files|{videos}|All files|*.*",
+                    Multiselect=!videoOnly,RestoreDirectory=true,CheckFileExists=true
+                };
+                selection.SetResult(picker.ShowDialog(owner)==System.Windows.Forms.DialogResult.OK?picker.FileNames:[]);
+            }catch(Exception e){selection.SetException(e);}
+        }){IsBackground=true};
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        return selection.Task;
+    }
     async Task<string?> Folder(){var p=new FolderPicker();p.FileTypeFilter.Add("*");Init(p);return (await p.PickSingleFolderAsync())?.Path;}
     async Task<string[]> Pick(bool multiple,params string[] extensions)
     {
@@ -111,12 +133,29 @@ sealed class StudioWindow:Window
         var p=new FileSavePicker{SuggestedFileName=name};p.FileTypeChoices.Add(ext,new List<string>{ext});Init(p);
         return (await p.PickSaveFileAsync())?.Path;
     }
-    async Task Import(string path)
+    async Task<Item?> Import(string path)
     {
-        try{await Call("import",path);}
+        string json;
+        try{json=await Call("import",path);}
         catch(InvalidOperationException ex) when(ex.Message.Contains("trusted-app")){
-            if(await Confirm("Import application wallpaper?","Applying this wallpaper launches the Windows program included in the selected project."))await Call("import",path,"--trust-app");
+            if(!await Confirm("Import application wallpaper?","Applying this wallpaper launches the Windows program included in the selected project."))return null;
+            json=await Call("import",path,"--trust-app");
         }
+        return JsonSerializer.Deserialize<Item>(json,Files.Json);
+    }
+    async Task Apply(Item item,string target)
+    {
+        await Call("apply",item.Id,target);
+        var monitor=monitors.First(m=>target=="primary"?m.GetProperty("primary").GetBoolean():m.GetProperty("number").GetInt32().ToString()==target);
+        using var status=JsonDocument.Parse(await Call("status"));
+        var output=status.RootElement.GetProperty("outputs").EnumerateArray().FirstOrDefault(o=>
+            o.GetProperty("displayId").GetString()==monitor.GetProperty("id").GetString()&&o.GetProperty("itemId").GetString()==item.Id);
+        if(output.ValueKind!=JsonValueKind.Object)throw new InvalidOperationException("Assignment saved. The selected wallpaper is not currently on this display.");
+        if(output.GetProperty("error").GetString() is string error)throw new InvalidOperationException(error);
+        var reason=output.GetProperty("reason").GetString();
+        string result=output.GetProperty("live").GetBoolean()?T("Playing","चल रहा है"):
+            reason=="visible"?T("Showing picture","चित्र दिख रहा है"):T("Showing still","स्थिर चित्र")+" ("+reason+")";
+        Show(item.Pack.Title+" · "+result);
     }
     ComboBox Choice(string header,IEnumerable<string> options,string? currentValue,Func<string,Task> changed)
     {
@@ -130,13 +169,25 @@ sealed class StudioWindow:Window
     }
     void LibraryPage()
     {
-        var add=Button(T("Import files","फ़ाइलें जोड़ें"),async()=>{foreach(var p in await Pick(true,"*"))await Import(p);await Refresh();},true);
+        var video=Button(T("Set video wallpaper","वीडियो वॉलपेपर लगाएँ"),async()=>{
+            var target=display;
+            if((await PickMedia(true)).FirstOrDefault() is not string path)return;
+            Show(T("Importing video…","वीडियो जोड़ा जा रहा है…"));
+            if(await Import(path) is not Item item)return;
+            await Refresh();await Apply(item,target);
+        },true);
+        var add=Button(T("Import files","फ़ाइलें जोड़ें"),async()=>{
+            int count=0;
+            try{foreach(var path in await PickMedia(false))if(await Import(path)!=null)count++;}
+            finally{if(count>0)await Refresh();}
+            if(count>0)Show(T("Added to the library. Choose Apply to use a wallpaper.","संग्रह में जोड़ा गया। वॉलपेपर लगाने के लिए लागू करें चुनें।"));
+        });
         var folder=Button(T("Project folder","प्रोजेक्ट फ़ोल्डर"),async()=>{if(await Folder() is string p){await Import(p);await Refresh();}});
         var url=Button(T("Web address","वेब पता"),async()=>{if(await Prompt("Wallpaper URL","","https://") is string p){await Import(p);await Refresh();}});
         var depth=Button(T("Create depth wallpaper","डेप्थ वॉलपेपर बनाएँ"),async()=>{
             var pic=(await Pick(false,".jpg",".png",".jpeg")).FirstOrDefault();if(pic==null)return;
             await Call("depth",pic);await Refresh();
-        });page.Children.Add(Row(add,folder,url,depth));page.Children.Add(DisplayPicker());
+        });page.Children.Add(Row(DisplayPicker(),video));page.Children.Add(Row(add,folder,url,depth));
         var grid=new GridView{SelectionMode=ListViewSelectionMode.None,IsItemClickEnabled=false,HorizontalAlignment=HorizontalAlignment.Stretch};
         foreach(var item in items){
             var title=item.Pack.Titles?.GetValueOrDefault(state.Language)??item.Pack.Title;
@@ -154,7 +205,7 @@ sealed class StudioWindow:Window
             Action("Export",async()=>{if(await Save(title,".wallpack") is string p)await Call("export",item.Id,p);});
             Action("Use as screensaver",()=>Change("screensaver","select",item.Id,display));
             Action("Remove",async()=>{if(await Confirm("Remove wallpaper?",title))await Change("remove",item.Id);});
-            more.Flyout=menu;card.Children.Add(Row(Button(T("Apply","लागू करें"),async()=>{await Call("apply",item.Id,display);Show(title+" · "+T("Applied","लागू किया गया"));}),more));
+            more.Flyout=menu;card.Children.Add(Row(Button(T("Apply","लागू करें"),()=>Apply(item,display)),more));
             grid.Items.Add(card);
         }
         page.Children.Add(grid);

@@ -46,9 +46,13 @@ public sealed class Library(string root)
             entry.ExtractToFile(file,false);
         }
     }
+    public static IReadOnlyList<string> VideoExtensions { get; } = Array.AsReadOnly(new[]{
+        ".mp4", ".mkv", ".mov", ".webm", ".avi", ".wmv", ".m4v", ".mpg", ".mpeg", ".ts",
+        ".m2ts", ".mts", ".ogg", ".ogv", ".flv", ".3gp", ".gif", ".webp"
+    });
     public static Kind Detect(string file) => Path.GetExtension(file).ToLowerInvariant() switch {
         ".jpg" or ".jpeg" or ".bmp" or ".png" => Kind.Picture,
-        ".mp4" or ".mkv" or ".mov" or ".webm" or ".gif" or ".webp" or ".avi" or ".wmv" or ".m4v" => Kind.Video,
+        var extension when VideoExtensions.Contains(extension) => Kind.Video,
         ".html" or ".htm" => Kind.Web, ".exe" => Kind.App, _=>throw new InvalidDataException("Unsupported wallpaper file.") };
     public Item Import(string source,bool allowApp=false)
     {

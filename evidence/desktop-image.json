@@ -1,0 +1,16 @@
+[
+  {
+    "testImage": "Magenta",
+    "layered": true,
+    "betweenIconsAndBackground": true,
+    "matchingRetainedPixels": 20,
+    "sampledPixels": 20
+  },
+  {
+    "testImage": "Lime",
+    "layered": true,
+    "betweenIconsAndBackground": true,
+    "matchingRetainedPixels": 20,
+    "sampledPixels": 20
+  }
+]

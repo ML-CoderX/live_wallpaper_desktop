@@ -52,6 +52,7 @@ sealed partial class Engine
                 var id=a[0]=="random"?(choice.Length>0?choice[Random.Shared.Next(choice.Length)].Id:throw new InvalidOperationException("Library is empty.")):Arg(1);
                 _=Library.Get(id);
                 if(s.Layout==Layout.PerDisplay)s.Displays[d]=id;else s.Shared=id;
+                if(!saver&&parent==0)refresh=true;
                 s.Save();await Reconcile();
                 if(parent==0&&!saver)throw new InvalidOperationException("Assignment saved. Explorer's desktop wallpaper layer is unavailable in this session.");
                 if(outputs.TryGetValue(d,out var result)&&result.Error!=null)throw new InvalidOperationException(result.Error);return id;}

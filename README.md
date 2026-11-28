@@ -5,7 +5,7 @@ Stillwall is a Windows 11 x64 wallpaper app. When Energy Saver turns on or a dis
 ## Install and use
 
 1. Open **Stillwall-x64.msi** from the release artifacts, then launch **Stillwall** from Start.
-2. In **Library**, choose a display and click **Apply**. **Chromatic current** is a looping 1080p video. **Tidal glass** responds to the mouse and custom colors. **Signal field** responds to audio, system activity, and track changes.
+2. In **Library**, choose a display, select **Set video wallpaper**, and open your video. This copies the file into your library and applies it immediately. For an existing library item, choose **Apply** on its card. The confirmation shows whether the wallpaper is playing or why it is showing a still. **Chromatic current** is the bundled 1080p video.
 3. Drag in media or a `.wallpack`. Use **Project folder** for HTML projects with relative assets. The library copies the assets. Use a wallpaper's card menu to customize, rename, export, or remove it.
 4. Use **Playback** to set the coverage threshold. The default is 100%. Energy Saver, display sleep, and session lock take precedence. Closing Studio leaves the tray host running. **Exit** in the tray stops it.
 

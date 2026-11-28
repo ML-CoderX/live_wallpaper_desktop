@@ -52,12 +52,22 @@ sealed class Surface : Form
             if(parent!=0){Win.Child(Handle,parent);Win.SetWindowPos(Handle,0,0,0,monitor.Width,monitor.Height,0x50);}
             else {TopMost=true;Bounds=monitor;}
         }else{
+            if(after!=0){
+                Win.SetWindowLong(Handle,-20,Win.GetWindowLong(Handle,-20)|0x80000);
+                if(!Win.SetLayeredWindowAttributes(Handle,0,255,2))throw new InvalidOperationException("Windows could not prepare the desktop wallpaper layer.");
+            }
             Win.Child(Handle,parent);
-            if(after!=0){Win.SetWindowLong(Handle,-20,Win.GetWindowLong(Handle,-20)|0x80000);Win.SetLayeredWindowAttributes(Handle,0,255,2);}
+            Show();
             var pt=new Win.Point{X=monitor.X,Y=monitor.Y};Win.MapWindowPoints(0,parent,ref pt,1);
-            Win.SetWindowPos(Handle,after,pt.X,pt.Y,monitor.Width,monitor.Height,0x50);
+            if(Win.GetParent(Handle)!=parent||!Win.SetWindowPos(Handle,after,pt.X,pt.Y,monitor.Width,monitor.Height,0x50))
+                throw new InvalidOperationException("Windows could not position the wallpaper behind the desktop icons.");
+            if(after!=0){
+                var background=Win.FindWindowEx(parent,0,"WorkerW",null);
+                if(background!=0&&Win.GetWindow(background,1)!=background)
+                    Win.SetWindowPos(background,1,0,0,0,0,0x13);
+            }
         }
-        Show();
+        if(IsSaver)Show();
         canvas.Bounds=new(scene.X-monitor.X,scene.Y-monitor.Y,scene.Width,scene.Height);
     }
     protected override void OnPaint(PaintEventArgs e)

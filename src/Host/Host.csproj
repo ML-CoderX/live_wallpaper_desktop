@@ -1,4 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><ApplicationManifest>app.manifest</ApplicationManifest></PropertyGroup>
 <PropertyGroup><OutputType>WinExe</OutputType><AssemblyName>Stillwall.Host</AssemblyName><UseWindowsForms>true</UseWindowsForms><ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>
 <ItemGroup><ProjectReference Include="../Core/Core.csproj"/><PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26"/><PackageReference Include="NAudio" Version="2.2.1"/><PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.22.1"/></ItemGroup>
 </Project>

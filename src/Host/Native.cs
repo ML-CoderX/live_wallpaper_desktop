@@ -20,6 +20,7 @@ internal static class Win
     [DllImport("user32")] internal static extern bool PostMessage(nint hwnd,uint msg,nint wp,nint lp);
     [DllImport("user32")] internal static extern nint SetParent(nint hwnd,nint parent);
     [DllImport("user32")] internal static extern nint GetParent(nint hwnd);
+    [DllImport("user32")] internal static extern nint GetWindow(nint hwnd,uint command);
     [DllImport("user32")] internal static extern nint GetAncestor(nint hwnd,uint flags);
     [DllImport("user32")] internal static extern bool IsWindow(nint hwnd);
     [DllImport("user32")] internal static extern bool IsWindowVisible(nint hwnd);
