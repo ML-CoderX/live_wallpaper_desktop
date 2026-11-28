@@ -25,6 +25,9 @@ def visit(folder,node,directory):
     for entry in sorted(folder.iterdir(),key=lambda p:p.name.casefold()):
         path=entry.relative_to(payload).as_posix()
         if entry.is_dir():
+            # Ship WinUI satellite resources for the languages exposed in Studio.
+            if folder==payload and (entry/"Microsoft.ui.xaml.dll.mui").is_file() and entry.name.casefold() not in {"en-us","hi-in"}:
+                continue
             dirname=ident("D",path)
             visit(entry,add(node,"Directory",Id=dirname,Name=entry.name),dirname)
         elif entry.suffix.lower()!=".pdb":

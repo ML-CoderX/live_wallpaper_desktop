@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "url",
+    "frameWidth": 640,
+    "frameHeight": 360,
+    "displayOffStopped": true,
+    "wakeWhileSavingStayedStatic": true
+  },
+  {
+    "kind": "stream",
+    "frameWidth": 1920,
+    "frameHeight": 1080,
+    "displayOffStopped": true,
+    "wakeWhileSavingStayedStatic": true
+  }
+]

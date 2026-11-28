@@ -1,0 +1,7 @@
+{
+  "opaque window contributes to coverage": true,
+  "translucent overlay leaves wallpaper visible": true,
+  "opaque again restores coverage": true,
+  "minimized window is ignored": true,
+  "six rapid opaque and translucent transitions": true
+}

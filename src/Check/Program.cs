@@ -10,11 +10,13 @@ static class Program
     [STAThread] static int Main(string[] args)
     {
         if(args.Length==0)return Unit();
-        if(args[0] is not ("bench" or "integration")||args.Length<3)return 2;
+        if(args[0] is not ("bench" or "integration" or "visibility" or "urls")||args.Length<3)return 2;
         ApplicationConfiguration.Initialize();
         using var form=new Form{Text="Stillwall verification preview",ClientSize=new(640,360),StartPosition=FormStartPosition.CenterScreen};
         int code=0;
-        form.Shown+=async(_,_)=>{try{await Bench.Run(form,Path.GetFullPath(args[1]),Path.GetFullPath(args[2]),args[0]=="integration");}
+        form.Shown+=async(_,_)=>{try{
+            if(args[0]=="visibility")await VisibilityProbe.Run(form,Path.GetFullPath(args[1]),Path.GetFullPath(args[2]));
+            else await Bench.Run(form,Path.GetFullPath(args[1]),Path.GetFullPath(args[2]),args[0]);}
             catch(Exception e){Console.Error.WriteLine(e);code=1;}finally{form.Close();}};
         Application.Run(form);return code;
     }
@@ -91,7 +93,7 @@ static partial class Bench
         if(hwnd==0)throw new Exception("Test could not locate host power notification window.");
         nint b=Marshal.AllocHGlobal(24);try{Marshal.StructureToPtr(g,b,false);Marshal.WriteInt32(b,16,4);Marshal.WriteInt32(b,20,state);SendMessage(hwnd,0x218,0x8013,b);}finally{Marshal.FreeHGlobal(b);}
     }
-    public static async Task Run(Form form,string install,string dir,bool integration)
+    public static async Task Run(Form form,string install,string dir,string mode)
     {
         Directory.CreateDirectory(dir);
         Environment.SetEnvironmentVariable("STILLWALL_HOME",Path.Combine(Path.GetDirectoryName(install)!,"qa-profiles",Guid.NewGuid().ToString("N")));
@@ -121,7 +123,8 @@ static partial class Bench
             var video=list.Single(i=>i.Pack.Title=="Chromatic current");var web=list.Single(i=>i.Pack.Title=="Tidal glass");
             var energy=new Guid("550e8400-e29b-41d4-a716-446655440000");
             // Use a real child window and real renderers, without changing desktop assignments or system power settings.
-            if(integration){await Integration(form,dir,install,video,web,host.Id,energy,Call,Status,Wait);return;}
+            if(mode=="integration"){await Integration(form,dir,install,video,web,host.Id,energy,Call,Status,Wait);return;}
+            if(mode=="urls"){await Urls(form,dir,install,host.Id,energy,Call,Wait);return;}
             await Call("screensaver","select",video.Id);
             Broadcast(host.Id,energy,1);
             await Call("screensaver","preview",form.Handle.ToInt64().ToString());

@@ -1,0 +1,16 @@
+PASS two tiled windows cover monitor
+PASS overlap counts once
+PASS visible second monitor
+PASS one visible strip stays live
+PASS saver overrides uncover
+PASS custom threshold
+PASS default threshold
+PASS display sleep
+PASS locked session
+PASS import survives moving source
+PASS portable round trip
+PASS escaped entry rejected
+PASS failed import cleaned up
+PASS non-finite control rejected
+PASS shader URL conversion
+15 checks passed

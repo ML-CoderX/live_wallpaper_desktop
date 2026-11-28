@@ -1,0 +1,14 @@
+{
+  "sha256": "FDFE3E9BC4EC609D59F4CCA821D037DEB8896492B217A53DD133FFA69E3BF8DE",
+  "product": "{B86E01FA-F230-4700-876B-B08F83D4E7BB}",
+  "install": true,
+  "sampleCount": 3,
+  "studioControls": [
+    "Chromatic current",
+    "Import files",
+    "Signal field",
+    "Tidal glass",
+    "Wallpaper library"
+  ],
+  "uninstall": true
+}
