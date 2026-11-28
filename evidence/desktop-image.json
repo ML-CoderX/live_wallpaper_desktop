@@ -4,13 +4,15 @@
     "layered": true,
     "betweenIconsAndBackground": true,
     "matchingRetainedPixels": 20,
-    "sampledPixels": 20
+    "sampledPixels": 20,
+    "windowsPictureMatched": true
   },
   {
     "testImage": "Lime",
     "layered": true,
     "betweenIconsAndBackground": true,
     "matchingRetainedPixels": 20,
-    "sampledPixels": 20
+    "sampledPixels": 20,
+    "windowsPictureMatched": true
   }
 ]

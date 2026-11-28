@@ -25,6 +25,8 @@ sealed class Surface : Form
     public int Starts {get;private set;}
     public int Stops {get;private set;}
     public string? Error {get;private set;}
+    public bool NeedsDesktopPicture {get;set;}
+    public string? DesktopPictureError {get;set;}
     public bool IsSaver {get;}
     public nint PreviewParent {get;private set;}
     public Rectangle MonitorBounds=>monitor;
@@ -73,16 +75,27 @@ sealed class Surface : Form
     protected override void OnPaint(PaintEventArgs e)
     {
         base.OnPaint(e);
+        DrawStill(e.Graphics);
+    }
+    void DrawStill(Graphics graphics)
+    {
         if(still==null)return;
         var dest=new Rectangle(scene.X-monitor.X,scene.Y-monitor.Y,scene.Width,scene.Height);
-        e.Graphics.InterpolationMode=InterpolationMode.HighQualityBilinear;
+        graphics.InterpolationMode=InterpolationMode.HighQualityBilinear;
         if(settings.Fit!="stretch"){
             double sx=dest.Width/(double)still.Width,sy=dest.Height/(double)still.Height;
             double ratio=settings.Fit=="contain"?Math.Min(sx,sy):Math.Max(sx,sy);
             int w=(int)Math.Round(still.Width*ratio),h=(int)Math.Round(still.Height*ratio);
             dest=new(dest.X+(dest.Width-w)/2,dest.Y+(dest.Height-h)/2,w,h);
         }
-        e.Graphics.DrawImage(still,dest);
+        graphics.DrawImage(still,dest);
+    }
+    public void WriteDesktopPicture(string path)
+    {
+        using var picture=new Bitmap(monitor.Width,monitor.Height,PixelFormat.Format24bppRgb);
+        using(var graphics=Graphics.FromImage(picture)){graphics.Clear(BackColor);DrawStill(graphics);}
+        string tmp=path+".tmp";
+        try{picture.Save(tmp,ImageFormat.Png);File.Move(tmp,path,true);}finally{File.Delete(tmp);}
     }
     void LoadStill()
     {
@@ -93,6 +106,7 @@ sealed class Surface : Form
             try{using var original=new Bitmap(file!);var copy=new Bitmap(original);still?.Dispose();still=copy;break;}catch(ArgumentException){}
         }
         Invalidate();
+        NeedsDesktopPicture=true;
     }
     public async Task SetMode(string reason,int volume)
     {

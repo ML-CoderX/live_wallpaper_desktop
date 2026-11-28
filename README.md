@@ -2,6 +2,8 @@
 
 Stillwall is a Windows 11 x64 wallpaper app. When Energy Saver turns on or a display becomes fully covered, the desktop host shows a retained bitmap and releases the live player. It restores video position and customization when playback resumes.
 
+When playback stops, Stillwall also sets the selected frame as that monitor's Windows background. Clearing the assignment or exiting Stillwall restores the previous Windows picture if Stillwall still owns the background.
+
 ## Install and use
 
 1. Open **Stillwall-x64.msi** from the release artifacts, then launch **Stillwall** from Start.

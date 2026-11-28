@@ -25,7 +25,7 @@ sealed partial class Engine
             case "devices":using(var e=new MMDeviceEnumerator())return Json(e.EnumerateAudioEndPoints(DataFlow.Render,DeviceState.Active).Select(d=>new{id=d.ID,name=d.FriendlyName}));
             case "status":return Json(new{s.Layout,s.Paused,s.Coverage,s.Volume,energySaver=events.Saver,displayOff=events.Off,locked=events.Locked,
                 desktopAttached=parent!=0,screenSaver=saver,lastFault,audioCaptures=Signals.ActiveAudio,hardwareCollectors=Signals.ActiveHardware,
-                outputs=outputs.Values.Select(o=>new{o.DisplayId,o.ItemId,o.Reason,o.Live,o.Starts,o.Stops,o.Error,parentWindowClass=Win.Class(Win.GetParent(o.Handle)),covered=coverage.GetValueOrDefault(o.DisplayId)})});
+                outputs=outputs.Values.Select(o=>new{o.DisplayId,o.ItemId,o.Reason,o.Live,o.Starts,o.Stops,error=o.Error??o.DesktopPictureError,parentWindowClass=Win.Class(Win.GetParent(o.Handle)),covered=coverage.GetValueOrDefault(o.DisplayId)})});
             case "settings":return Json(s);
             case "import":{
                 var item=await Imports.Add(Library,Arg(1),a.Contains("--trust-app"));return Json(item);}
@@ -51,11 +51,12 @@ sealed partial class Engine
                 var choice=list.Where(x=>x.Id!=s.Assigned(d)).ToArray();if(choice.Length==0)choice=list;
                 var id=a[0]=="random"?(choice.Length>0?choice[Random.Shared.Next(choice.Length)].Id:throw new InvalidOperationException("Library is empty.")):Arg(1);
                 _=Library.Get(id);
+                if(outputs.TryGetValue(d,out var existing)&&existing.ItemId==id)existing.NeedsDesktopPicture=true;
                 if(s.Layout==Layout.PerDisplay)s.Displays[d]=id;else s.Shared=id;
                 if(!saver&&parent==0)refresh=true;
                 s.Save();await Reconcile();
                 if(parent==0&&!saver)throw new InvalidOperationException("Assignment saved. Explorer's desktop wallpaper layer is unavailable in this session.");
-                if(outputs.TryGetValue(d,out var result)&&result.Error!=null)throw new InvalidOperationException(result.Error);return id;}
+                if(outputs.TryGetValue(d,out var result)&&(result.Error??result.DesktopPictureError) is string error)throw new InvalidOperationException(error);return id;}
             case "layout":{
                 var next=Enum.Parse<Layout>(Arg(1),true);if(!Enum.IsDefined(next))throw new ArgumentException("Unknown layout.");
                 s.Shared??=s.Displays.GetValueOrDefault(Name(Screen.PrimaryScreen!))??s.Displays.Values.FirstOrDefault();

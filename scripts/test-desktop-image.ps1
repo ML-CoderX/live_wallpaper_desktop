@@ -11,7 +11,16 @@ Add-Type -AssemblyName System.Windows.Forms
 Add-Type -TypeDefinition @"
 using System;
 using System.Runtime.InteropServices;
+[ComImport, Guid("B92B56A9-8B55-4E14-9A89-0199BBB6F93B"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+public interface IMonitorPicture {
+    void Set([MarshalAs(UnmanagedType.LPWStr)] string monitor,[MarshalAs(UnmanagedType.LPWStr)] string path);
+    [return: MarshalAs(UnmanagedType.LPWStr)] string Get([MarshalAs(UnmanagedType.LPWStr)] string monitor);
+}
 public static class DesktopImageProbe {
+    public static string WindowsPicture(string monitor){
+        var api=(IMonitorPicture)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid("C2CF3110-460E-4FC1-B9D0-8A1C0C9CC4BD")));
+        try{return api.Get(monitor);}finally{Marshal.ReleaseComObject(api);}
+    }
     [DllImport("user32")] public static extern IntPtr GetDC(IntPtr window);
     [DllImport("user32")] public static extern int ReleaseDC(IntPtr window,IntPtr dc);
     [DllImport("gdi32")] public static extern uint GetPixel(IntPtr dc,int x,int y);
@@ -42,6 +51,8 @@ public static class DesktopImageProbe {
 "@
 $hostProcess=Start-Process -FilePath (Join-Path $appDir 'Stillwall.Host.exe') -PassThru -WindowStyle Hidden
 try {
+    $monitor=(& $cli displays | Out-String | ConvertFrom-Json | Where-Object primary).id
+    $original=[DesktopImageProbe]::WindowsPicture($monitor)
     if($Physical){
         $shell=New-Object -ComObject Shell.Application
         $screen=[Windows.Forms.Screen]::PrimaryScreen.Bounds
@@ -67,6 +78,13 @@ try {
             }}
         } finally {$sample.Dispose()}
         $row=[ordered]@{testImage=$color.Name;layered=$true;betweenIconsAndBackground=$true;matchingRetainedPixels=$match;sampledPixels=20}
+        $windowsPath=[DesktopImageProbe]::WindowsPicture($monitor)
+        if(!$windowsPath.StartsWith((Join-Path $env:STILLWALL_HOME 'DesktopPictures'),[StringComparison]::OrdinalIgnoreCase)){throw 'Windows still has the previous wallpaper.'}
+        $windowsPicture=[Drawing.Bitmap]::new($windowsPath)
+        try{
+            $row.windowsPictureMatched=($windowsPicture.GetPixel([int]($windowsPicture.Width/2),[int]($windowsPicture.Height/2)).ToArgb() -eq $color.ToArgb())
+            if(!$row.windowsPictureMatched){throw 'Windows selected a different picture.'}
+        }finally{$windowsPicture.Dispose()}
         if($Physical){
             if($Physical -and $color.Name -eq 'Magenta' -and [DesktopImageProbe]::Context($screen.Width/2,$screen.Height/2) -notmatch '/ (SysListView32|SHELLDLL_DefView|Progman|WorkerW)'){
                 $shell.ToggleDesktop()
@@ -99,6 +117,8 @@ try {
         [pscustomobject]$row
     }
     $results | ConvertTo-Json
+    & $cli close all | Out-Null
+    if($LASTEXITCODE -or [DesktopImageProbe]::WindowsPicture($monitor) -ne $original){throw 'Closing the wallpaper did not restore the previous Windows picture.'}
     if(@($results | Where-Object matchingRetainedPixels -ne 20).Count){throw 'The assigned wallpaper retained the wrong image.'}
     if($Physical -and @($results | Where-Object matchingScreenPixels -lt 16).Count){throw 'The visible desktop did not display the assigned image.'}
     $fileName=if($Physical){'desktop-physical.json'}else{'desktop-image.json'}

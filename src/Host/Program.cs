@@ -28,6 +28,7 @@ sealed partial class Engine : ApplicationContext
     readonly SemaphoreSlim libraryGate=new(1,1);
     readonly CancellationTokenSource stop=new();
     readonly Dictionary<string,Surface> outputs=new();
+    readonly DesktopPictures desktopPictures=new();
     readonly Dictionary<string,Form> blanks=new();
     readonly NotifyIcon tray;
     nint parent,after,preview;
@@ -171,7 +172,13 @@ sealed partial class Engine : ApplicationContext
             if(s.Layout!=Layout.PerDisplay&&reason=="visible"&&!surface.Live&&outputs.Values.FirstOrDefault(o=>o!=surface&&o.ItemId==id&&o.Live) is {} peer&&await peer.Position() is double position)
                 await surface.Seek(position);
             await surface.SetMode(reason,Volume(key));
+            if(!saver&&!surface.Live&&surface.NeedsDesktopPicture){
+                surface.NeedsDesktopPicture=false;
+                try{desktopPictures.Apply(surface);surface.DesktopPictureError=null;}
+                catch(Exception ex){surface.DesktopPictureError=ex.GetBaseException().Message;HostLog.Write("Desktop picture: "+surface.DesktopPictureError);}
+            }
         }
+        foreach(var key in desktopPictures.Displays.Where(k=>s.Assigned(k)==null).ToArray())desktopPictures.Release(key);
         foreach(var k in outputs.Keys.Except(wanted).ToArray())await Drop(k);
         foreach(var k in blanks.Keys.Except(blankDisplays).ToArray()){blanks[k].Dispose();blanks.Remove(k);}
         events.ListenMouse((saver&&preview==0)||(!saver&&s.Input&&outputs.Values.Any(o=>o.Live)));
@@ -180,6 +187,7 @@ sealed partial class Engine : ApplicationContext
     protected override void ExitThreadCore()
     {
         exiting=true;stop.Cancel();debounce.Dispose();tray.Visible=false;tray.Dispose();events.Dispose();
+        foreach(var key in desktopPictures.Displays.ToArray())desktopPictures.Release(key);
         foreach(var surf in outputs.Values)surf.Dispose();
         foreach(var blank in blanks.Values)blank.Dispose();
         dispatcher.Dispose();base.ExitThreadCore();
