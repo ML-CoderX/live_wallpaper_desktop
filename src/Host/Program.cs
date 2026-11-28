@@ -47,7 +47,7 @@ sealed partial class Engine : ApplicationContext
         var menu=new ContextMenuStrip();menu.Items.Add("Open Stillwall",null,(_,_)=>Studio());
         menu.Items.Add("Pause / resume",null,async(_,_)=>await Run(["pause",(!s.Paused).ToString()]));
         menu.Items.Add("Start screensaver",null,async(_,_)=>await Run(["screensaver","start"]));
-        menu.Items.Add("Exit",null,async(_,_)=>await Run(["exit"]));
+        menu.Items.Add("Exit",null,async(_,_)=>{await Run(["exit"]);ExitThread();});
         tray=new(){Icon=SystemIcons.Application,Text="Stillwall",Visible=s.TrayVisible,ContextMenuStrip=menu};tray.DoubleClick+=(_,_)=>Studio();
         events.Changed+=Schedule;
         events.Topology+=()=>{if(!saver)refresh=true;Schedule();};
@@ -87,7 +87,7 @@ sealed partial class Engine : ApplicationContext
                 res=new(true,"Screensaver finished");
             }else res=await Run(args);
             await writer.WriteLineAsync(JsonSerializer.Serialize(res));
-            if(exiting)dispatcher.BeginInvoke(ExitThread);
+            if(args is ["exit"]&&res.Ok)dispatcher.BeginInvoke(ExitThread);
         }catch(Exception e){HostLog.Write("IPC "+e.Message);}
     }
     async Task<Reply> Run(string[] args)

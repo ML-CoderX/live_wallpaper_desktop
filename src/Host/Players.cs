@@ -14,6 +14,7 @@ interface IPlayer : IDisposable
 {
     event Action<string>? Faulted;
     Task Open();
+    Task Close();
     Task<double?> Freeze(string destination);
     Task<bool> Snapshot(string destination);
     Task Seek(double seconds);
@@ -32,6 +33,7 @@ abstract class Player(Panel panel, string entry) : IPlayer
     protected string Entry { get; }=entry;
     public abstract Task Open();
     public abstract void Dispose();
+    public virtual Task Close(){Dispose();return Task.CompletedTask;}
     public virtual Task<double?> Freeze(string dest)=>Task.FromResult<double?>(null);
     public virtual Task<bool> Snapshot(string dest)=>Task.FromResult(false);
     public virtual Task Seek(double sec)=>Task.CompletedTask;
@@ -54,7 +56,7 @@ abstract class Player(Panel panel, string entry) : IPlayer
     protected static void Stop(Process? p)
     {
         if(p==null)return;
-        try{if(!p.HasExited){p.Kill(true);p.WaitForExit(1500);}}catch(InvalidOperationException){}finally{p.Dispose();}
+        try{if(!p.HasExited)p.Kill(true);}catch(InvalidOperationException){}finally{p.Dispose();}
     }
 }
 sealed class Mpv(Panel panel,string entry,Settings settings,double position,int volume) : Player(panel,entry)

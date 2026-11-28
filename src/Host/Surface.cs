@@ -135,20 +135,31 @@ sealed class Surface : Form
             canvas.Visible=true;
             await player.Open();currentVolume=volume;Starts++;
             HostLog.Write("live "+key);
-        }catch(Exception e){Error=e.GetBaseException().Message;HostLog.Write("player error "+key+" "+Error);player?.Dispose();player=null;failed=true;canvas.Visible=false;Invalidate();}
+        }catch(Exception e){Error=e.GetBaseException().Message;HostLog.Write("player error "+key+" "+Error);await StopPlayer(false);failed=true;}
     }
-    public async Task Freeze()
+    public Task Freeze()=>StopPlayer(true);
+    public async Task StopPlayer(bool retainFrame)
     {
-        if(player==null)return;
+        if(player is not {} active)return;
+        player=null;
         var tmp=frame+".next.png";
         try
         {
-            double? pos=await player.Freeze(tmp);
-            if(pos.HasValue)settings.Positions[key]=pos.Value;
-            if(File.Exists(tmp)&&new FileInfo(tmp).Length>0){File.Move(tmp,frame,true);LoadStill();}
+            if(retainFrame){
+                double? pos=await active.Freeze(tmp);
+                if(pos.HasValue)settings.Positions[key]=pos.Value;
+                if(File.Exists(tmp)&&new FileInfo(tmp).Length>0){File.Move(tmp,frame,true);LoadStill();}
+                settings.Save();
+            }
         }catch(Exception e){HostLog.Write("still fallback "+e.Message);}
-        finally{player.Dispose();player=null;Stops++;canvas.Visible=false;Invalidate();File.Delete(tmp);settings.Save();}
-        HostLog.Write("static "+key+" "+Reason);
+        finally{
+            canvas.Visible=false;
+            Invalidate();
+            await active.Close();
+            Stops++;
+            if(retainFrame)File.Delete(tmp);
+        }
+        if(retainFrame)HostLog.Write("static "+key+" "+Reason);
     }
     public async Task Seek(double pos){settings.Positions[key]=pos;if(player!=null)await player.Seek(pos);}
     public Task<double?> Position()=>player?.Position()??Task.FromResult<double?>(null);

@@ -108,8 +108,14 @@ sealed partial class Engine
                     default:throw new ArgumentException("Unknown screensaver command.");
                 }refresh=true;break;}
             case "exit":
-                foreach(var k in outputs.Keys.ToArray())await Drop(k);exiting=true;
-                if(!dispatcher.IsDisposed)dispatcher.BeginInvoke(async()=>{await Task.Delay(150);if(!dispatcher.IsDisposed)ExitThread();});return "Stopped";
+                if(exiting)return "Stopped";
+                exiting=true;
+                tray.Visible=false;
+                // Native decoders can still be unwinding. Exiting the host releases
+                // any in-process resources and ends the job that owns external players.
+                var stopping=Task.WhenAll(outputs.Values.Select(o=>o.StopPlayer(false)));
+                if(await Task.WhenAny(stopping,Task.Delay(400))==stopping)await stopping;
+                return "Stopped";
             default:throw new ArgumentException("Unknown command. Run wallctl help.");
         }
         s.Save();await Reconcile();return "OK";

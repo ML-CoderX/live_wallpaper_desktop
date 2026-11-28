@@ -1,0 +1,8 @@
+{
+  "VLC freeze retains a captured frame": {
+    "passed": true
+  },
+  "Exit stops live VLC without capturing another frame": {
+    "passed": true
+  }
+}

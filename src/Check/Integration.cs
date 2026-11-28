@@ -5,7 +5,7 @@ namespace Stillwall.Check;
 static partial class Bench
 {
     static async Task Integration(Form window,string dir,string install,Item video,Item web,int host,Guid energy,
-        Func<string[],Task<string>> call,Func<Task<JsonElement>> status,Func<string,bool,Task<JsonElement>> wait)
+        Func<string[],Task<string>> call,Func<Task<JsonElement>> status,Func<string,bool,Task<JsonElement>> wait,bool vlcOnly)
     {
         var report=new Dictionary<string,object>();
         async Task Case(string name,Func<Task> test)
@@ -18,6 +18,7 @@ static partial class Bench
         await call(["screensaver","select",video.Id]);Saver(true);
         await call(["screensaver","preview",window.Handle.ToInt64().ToString()]);
         await wait("energy saver",false);Saver(false);
+        if(!vlcOnly){
         await Case("mpv playback and full-resolution capture",async()=>{
             await wait("visible",true);await Task.Delay(1100);
             await call(["capture",Path.Combine(dir,"mpv.png")]);using var b=new Bitmap(Path.Combine(dir,"mpv.png"));
@@ -30,6 +31,21 @@ static partial class Bench
                 Saver(true);await wait("energy saver",false);Saver(false);await wait("visible",true);
             });Saver(false);
         }
+        }
+        await Case("VLC freeze retains a captured frame",async()=>{
+            await call(["set","videoplayer","vlc"]);
+            await wait("visible",true);
+            await Task.Delay(1200);
+            var before=DateTime.UtcNow;
+            Saver(true);
+            await wait("energy saver",false);
+            string[] stills=Directory.GetFiles(Path.Combine(Files.Home,"Stills"),"*.png");
+            if(!stills.Any(path=>File.GetLastWriteTimeUtc(path)>=before&&new FileInfo(path).Length>0))
+                throw new IOException("VLC did not retain a captured frame.");
+            Saver(false);await wait("visible",true);
+            await call(["set","videoplayer","mpv"]);
+        });
+        if(!vlcOnly){
         await call(["screensaver","select",web.Id]);
         foreach(var backend in new[]{"cef","webview2"}){
             await Case(backend+" capture and saver cycle",async()=>{
@@ -100,6 +116,22 @@ static partial class Bench
             var covered=await wait("covered",false);Files.Write(Path.Combine(dir,"desktop-covered.json"),await status());
             Saver(true);left.Hide();right.Hide();await wait("energy saver",false);
             await call(["close","all"]);Saver(false);
+        });
+        }
+        await Case("Exit stops live VLC without capturing another frame",async()=>{
+            await call(["set","videoplayer","vlc"]);
+            await call(["screensaver","select",video.Id]);
+            await call(["screensaver","preview",window.Handle.ToInt64().ToString()]);
+            Saver(false);await wait("visible",true);
+            using var process=Process.GetProcessById(host);
+            var before=DateTime.UtcNow;
+            var elapsed=Stopwatch.StartNew();
+            await call(["exit"]);
+            var replyMilliseconds=elapsed.ElapsedMilliseconds;
+            await process.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(5));
+            if(Directory.EnumerateFiles(Path.Combine(Files.Home,"Stills"),"*.png").Any(path=>File.GetLastWriteTimeUtc(path)>=before))
+                throw new IOException("Exit captured another wallpaper frame.");
+            Files.Write(Path.Combine(dir,"vlc-exit.json"),new{replyMilliseconds,exitMilliseconds=elapsed.ElapsedMilliseconds,capturedOnExit=false});
         });
         if(report.Values.Any(v=>!JsonSerializer.SerializeToElement(v).GetProperty("passed").GetBoolean()))throw new Exception("One or more Windows integration scenarios failed.");
     }

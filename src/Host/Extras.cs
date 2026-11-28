@@ -31,13 +31,29 @@ sealed class VlcPlayer(Panel panel,string entry,Settings settings,double positio
         NativeLibrary.SetDllImportResolver(typeof(VlcPlayer).Assembly,(name,_,_)=>name=="libvlc"?native:0);
     }
     [DllImport("kernel32",CharSet=CharSet.Unicode)]static extern nint LoadLibraryEx(string file,nint h,uint flags);
+    static nint OpenLibrary()
+    {
+        string[] options=["--no-osd","--no-snapshot-preview","--no-video-title-show"];
+        var argv=Marshal.AllocHGlobal(options.Length*nint.Size);
+        var strings=new nint[options.Length];
+        try{
+            for(int i=0;i<options.Length;i++){
+                strings[i]=Marshal.StringToCoTaskMemUTF8(options[i]);
+                Marshal.WriteIntPtr(argv,i*nint.Size,strings[i]);
+            }
+            return libvlc_new(options.Length,argv);
+        }finally{
+            foreach(nint option in strings)Marshal.FreeCoTaskMem(option);
+            Marshal.FreeHGlobal(argv);
+        }
+    }
     public override Task Open()
     {
         string dir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"VideoLAN","VLC");
         if(native==0)native=LoadLibraryEx(Path.Combine(dir,"libvlc.dll"),0,0x8);
         if(native==0)throw new FileNotFoundException("Install 64-bit VLC 3 to select this player.");
         Environment.SetEnvironmentVariable("VLC_PLUGIN_PATH",Path.Combine(dir,"plugins"));
-        lib=libvlc_new(0,0);if(lib==0)throw new IOException("VLC could not initialize.");
+        lib=OpenLibrary();if(lib==0)throw new IOException("VLC could not initialize.");
         media=Entry.StartsWith("http",StringComparison.OrdinalIgnoreCase)?libvlc_media_new_location(lib,Entry):libvlc_media_new_path(lib,Entry);
         if(media==0)throw new IOException("VLC could not read the entry.");
         libvlc_media_add_option(media,":input-repeat=65535");libvlc_media_add_option(media,":avcodec-hw="+(settings.HardwareDecode?"any":"none"));
@@ -52,14 +68,32 @@ sealed class VlcPlayer(Panel panel,string entry,Settings settings,double positio
     public override Task<double?> Position()=>Task.FromResult<double?>(player==0?null:Math.Max(0,libvlc_media_player_get_time(player)/1000d));
     public override Task<double?> Freeze(string dest)
     {
-        Volume(0);libvlc_media_player_set_pause(player,1);var pos=libvlc_media_player_get_time(player);
-        libvlc_video_take_snapshot(player,0,dest,0,0);return Task.FromResult<double?>(Math.Max(0,pos/1000d));
+        uint width=(uint)Panel.Width;
+        return Task.Run<double?>(()=>{
+            Volume(0);
+            libvlc_media_player_set_pause(player,1);
+            var pos=libvlc_media_player_get_time(player);
+            libvlc_video_take_snapshot(player,0,dest,width,0);
+            return Math.Max(0,pos/1000d);
+        });
     }
-    public override Task<bool> Snapshot(string dest)=>Task.FromResult(player!=0&&libvlc_video_take_snapshot(player,0,dest,0,0)==0);
-    public override void Dispose(){
-        if(player!=0){libvlc_media_player_stop(player);libvlc_media_player_release(player);player=0;}
-        if(media!=0){libvlc_media_release(media);media=0;}if(lib!=0){libvlc_release(lib);lib=0;}
+    public override Task<bool> Snapshot(string dest)=>Task.Run(()=>
+        player!=0&&libvlc_video_take_snapshot(player,0,dest,0,0)==0&&File.Exists(dest));
+    public override Task Close()
+    {
+        var handles=(player,media,lib);
+        player=media=lib=0;
+        if(handles.lib==0)return Task.CompletedTask;
+        return Task.Run(()=>{
+            if(handles.player!=0){
+                libvlc_media_player_stop(handles.player);
+                libvlc_media_player_release(handles.player);
+            }
+            if(handles.media!=0)libvlc_media_release(handles.media);
+            libvlc_release(handles.lib);
+        });
     }
+    public override void Dispose()=>_=Close();
 }
 sealed class CefPlayer(Panel panel,string entry,string folder,Pack pack,Settings settings,Dictionary<string,string> values,int volume):Player(panel,entry)
 {

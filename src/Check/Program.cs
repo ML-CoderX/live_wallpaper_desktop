@@ -10,7 +10,7 @@ static class Program
     [STAThread] static int Main(string[] args)
     {
         if(args.Length==0)return Unit();
-        if(args[0] is not ("bench" or "integration" or "visibility" or "urls")||args.Length<3)return 2;
+        if(args[0] is not ("bench" or "integration" or "visibility" or "urls" or "vlc")||args.Length<3)return 2;
         ApplicationConfiguration.Initialize();
         using var form=new Form{Text="Stillwall verification preview",ClientSize=new(640,360),StartPosition=FormStartPosition.CenterScreen};
         int code=0;
@@ -123,7 +123,7 @@ static partial class Bench
             var video=list.Single(i=>i.Pack.Title=="Chromatic current");var web=list.Single(i=>i.Pack.Title=="Tidal glass");
             var energy=new Guid("550e8400-e29b-41d4-a716-446655440000");
             // Use a real child window and real renderers, without changing desktop assignments or system power settings.
-            if(mode=="integration"){await Integration(form,dir,install,video,web,host.Id,energy,Call,Status,Wait);return;}
+            if(mode is "integration" or "vlc"){await Integration(form,dir,install,video,web,host.Id,energy,Call,Status,Wait,mode=="vlc");return;}
             if(mode=="urls"){await Urls(form,dir,install,host.Id,energy,Call,Wait);return;}
             await Call("screensaver","select",video.Id);
             Broadcast(host.Id,energy,1);
@@ -142,7 +142,9 @@ static partial class Bench
             Broadcast(host.Id,energy,0);await Wait("visible",true);
             await Call("screensaver","stop");
         }finally{
-            try{await Call("exit");}catch{}if(!host.WaitForExit(3000))host.Kill(true);
+            if(!host.HasExited){
+                try{await Call("exit");}catch{}if(!host.WaitForExit(3000))host.Kill(true);
+            }
         }
     }
 }
