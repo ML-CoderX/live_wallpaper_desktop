@@ -7,7 +7,6 @@ using Windows.Storage;
 using Windows.Storage.Pickers;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Graphics;
-using System.Diagnostics;
 using System.Text.Json;
 using WinRT.Interop;
 
@@ -46,7 +45,7 @@ sealed class StudioWindow:Window
     {
         Title="Stillwall";AppWindow.Resize(new SizeInt32(1040,740));
         Content=nav;body.Children.Add(notice);body.Children.Add(page);nav.Content=new ScrollViewer{Content=body};
-        foreach(var (name,glyph) in new[]{("Library",Symbol.Library),("Displays",Symbol.View),("Playback",Symbol.Play),("Screensaver",Symbol.FullScreen),("Settings",Symbol.Setting)}){
+        foreach(var (name,glyph) in new[]{("Library",Symbol.Library),("Displays",Symbol.View),("Playback",Symbol.Play),("Settings",Symbol.Setting)}){
             nav.MenuItems.Add(new NavigationViewItem{Content=name,Tag=name,Icon=new SymbolIcon(glyph)});
         }
         nav.ItemInvoked+=async(_,e)=>{if(e.InvokedItemContainer?.Tag is string tag){current=tag;await Safe(Refresh);}};
@@ -68,14 +67,14 @@ sealed class StudioWindow:Window
             items=JsonSerializer.Deserialize<Item[]>(await Call("list"),Files.Json)??[];
             monitors=JsonSerializer.Deserialize<JsonElement[]>(await Call("displays"))??[];
             nav.RequestedTheme=state.Theme switch{"light"=>ElementTheme.Light,"dark"=>ElementTheme.Dark,_=>ElementTheme.Default};
-            var labels=new[]{T("Library","संग्रह"),T("Displays","डिस्प्ले"),T("Playback","प्लेबैक"),T("Screensaver","स्क्रीनसेवर"),T("Settings","सेटिंग्स")};
+            var labels=new[]{T("Library","संग्रह"),T("Displays","डिस्प्ले"),T("Playback","प्लेबैक"),T("Settings","सेटिंग्स")};
             for(int i=0;i<labels.Length;i++)((NavigationViewItem)nav.MenuItems[i]).Content=labels[i];
-            page.Children.Clear();page.Children.Add(new TextBlock{Text=current=="Library"?T("Wallpaper library","वॉलपेपर संग्रह"):labels[Array.IndexOf(new[]{"Library","Displays","Playback","Screensaver","Settings"},current)],
+            var selected=nav.MenuItems.Cast<NavigationViewItem>().Single(item=>(string)item.Tag==current);
+            page.Children.Clear();page.Children.Add(new TextBlock{Text=current=="Library"?T("Wallpaper library","वॉलपेपर संग्रह"):(string)selected.Content,
                 Style=(Style)Application.Current.Resources["TitleTextBlockStyle"]});
             if(current=="Library")LibraryPage();
             else if(current=="Displays")await DisplaysPage();
             else if(current=="Playback")PlaybackPage();
-            else if(current=="Screensaver")SaverPage();
             else await SettingsPage();
         }finally{loading=false;}
     }
@@ -203,7 +202,6 @@ sealed class StudioWindow:Window
             Action("Customize",()=>Customize(item));
             Action("Rename",async()=>{if(await Prompt("Wallpaper title",title) is string v)await Change("rename",item.Id,v);});
             Action("Export",async()=>{if(await Save(title,".wallpack") is string p)await Call("export",item.Id,p);});
-            Action("Use as screensaver",()=>Change("screensaver","select",item.Id,display));
             Action("Remove",async()=>{if(await Confirm("Remove wallpaper?",title))await Change("remove",item.Id);});
             more.Flyout=menu;card.Children.Add(Row(Button(T("Apply","लागू करें"),()=>Apply(item,display)),more));
             grid.Items.Add(card);
@@ -251,16 +249,6 @@ sealed class StudioWindow:Window
         Toggle("Pause during remote sessions",state.RemotePause,v=>Change("set","remote",v.ToString()));
         page.Children.Add(Button("Application pause rules",async()=>{if(await Prompt("Process names, separated by commas",string.Join(",",state.PauseApps)) is string v)await Change("set","pauseapps",v);}));
         page.Children.Add(Label("Energy Saver pauses wallpaper playback on battery. While plugged in or charging, playback follows the other rules, including display sleep and session lock."));
-    }
-    void SaverPage()
-    {
-        page.Children.Add(DisplayPicker());page.Children.Add(Choice("Wallpaper",items.Select(i=>i.Pack.Title),null,v=>Change("screensaver","select",items.First(i=>i.Pack.Title==v).Id,display)));
-        Toggle("Lock on resume",state.LockOnResume,v=>Change("set","lockonresume",v.ToString()));
-        Toggle("Fade in",state.SaverFade,v=>Change("set","saverfade",v.ToString()));
-        var level=new NumberBox{Header="Screensaver volume",Minimum=0,Maximum=100,Value=state.SaverVolume,Width=180};
-        page.Children.Add(Row(level,Button("Save",()=>Change("set","savervolume",((int)level.Value).ToString()))));
-        page.Children.Add(Row(Button("Start screensaver",()=>Change("screensaver","start")),Button("Use for Windows idle",()=>Change("screensaver","register")),Button("Windows screensaver settings",()=>{
-            Process.Start(new ProcessStartInfo("control.exe","desk.cpl,,@screensaver"){UseShellExecute=true});return Task.CompletedTask;})));
     }
     async Task SettingsPage()
     {

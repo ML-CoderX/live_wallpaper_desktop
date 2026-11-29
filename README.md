@@ -11,7 +11,7 @@ When playback stops, Stillwall also sets the selected frame as that monitor's Wi
 3. Drag in media or a `.wallpack`. Use **Project folder** for HTML projects with relative assets. The library copies the assets. Use a wallpaper's card menu to customize, rename, export, or remove it.
 4. Use **Playback** to set the coverage threshold. The default is 100%. Enable **Pause on battery power** to use a still whenever the laptop is on battery, including with Energy Saver off. Display sleep and session lock pause playback on all power sources. Closing Studio leaves the tray host running. **Exit** in the tray stops it.
 
-The default installation includes mpv, WebView2 integration, the screensaver, and the offline depth model. Web wallpapers require the Microsoft Edge WebView2 Runtime. The VLC backend uses an installed 64-bit VLC 3 runtime. To include the optional CEF player at first installation, run `msiexec /i Stillwall-x64.msi ADDLOCAL=Desktop,Chromium`.
+The default installation includes mpv, WebView2 integration, Windows screensaver support through `wallctl screensaver`, and the offline depth model. Web wallpapers require the Microsoft Edge WebView2 Runtime. The VLC backend uses an installed 64-bit VLC 3 runtime. To include the optional CEF player at first installation, run `msiexec /i Stillwall-x64.msi ADDLOCAL=Desktop,Chromium`.
 
 ## Automation and authoring
 

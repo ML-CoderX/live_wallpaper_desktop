@@ -46,7 +46,6 @@ sealed partial class Engine : ApplicationContext
         }
         var menu=new ContextMenuStrip();menu.Items.Add("Open Stillwall",null,(_,_)=>Studio());
         menu.Items.Add("Pause / resume",null,async(_,_)=>await Run(["pause",(!s.Paused).ToString()]));
-        menu.Items.Add("Start screensaver",null,async(_,_)=>await Run(["screensaver","start"]));
         menu.Items.Add("Exit",null,async(_,_)=>{await Run(["exit"]);ExitThread();});
         tray=new(){Icon=SystemIcons.Application,Text="Stillwall",Visible=s.TrayVisible,ContextMenuStrip=menu};tray.DoubleClick+=(_,_)=>Studio();
         events.Changed+=Schedule;

@@ -1,0 +1,17 @@
+{
+  "version": "0.1.5",
+  "hostMatched": true,
+  "selectionPreserved": true,
+  "videoPlayer": "vlc",
+  "desktopAttached": true,
+  "energySaver": true,
+  "externalPower": true,
+  "saverPausesPlayback": false,
+  "outputs": [
+    {
+      "reason": "covered",
+      "live": false
+    }
+  ],
+  "msiSha256": "816011EB8B1F72BF36A0D5E77D7A27375B96FC8057EE097BE902A2E143C30F34"
+}

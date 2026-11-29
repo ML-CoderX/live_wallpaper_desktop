@@ -1,0 +1,16 @@
+{
+  "navigation": [
+    "Library",
+    "Displays",
+    "Playback",
+    "Settings"
+  ],
+  "libraryMenu": [
+    "Preview",
+    "Customize",
+    "Rename",
+    "Export",
+    "Remove"
+  ],
+  "screenSaverFileAvailable": true
+}
