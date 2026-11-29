@@ -6,7 +6,9 @@ sealed class MonitorWindow : NativeWindow, IDisposable
 {
     public static readonly Guid LegacySaver=new("e00958c0-c213-4ace-ac77-fecced2eeea5");
     public static readonly Guid EnergySaver=new("550e8400-e29b-41d4-a716-446655440000");
+    static readonly Guid PowerSourceChanged=new("5d3e9a59-e9d5-4b00-a6bd-ff34ff516548");
     static readonly Guid DisplayState=new("2b84c20e-ad23-4ddf-93db-05ffbd7efca5");
+    enum PowerSource { Unknown, External, Battery, Backup }
     readonly List<nint> registrations=[],hooks=[];
     readonly Win.EventProc callback;
     Win.EventProc? previewCallback;
@@ -17,7 +19,11 @@ sealed class MonitorWindow : NativeWindow, IDisposable
     public event Action<int,int>? Key;
     public event Action? SaverDismiss;
     bool legacy,energy,off,locked;
-    public bool Saver=>legacy||energy;
+    PowerSource powerSource;
+    public bool EnergySaving=>legacy||energy;
+    public bool ExternalPower=>powerSource==PowerSource.External;
+    public bool OnBattery=>powerSource==PowerSource.Battery;
+    public bool SaverPausesPlayback=>EnergySaving&&!ExternalPower;
     public bool Off=>off;
     public bool Locked=>locked;
     public bool SavingScreen {get;set;}
@@ -32,16 +38,28 @@ sealed class MonitorWindow : NativeWindow, IDisposable
         CreateHandle(new CreateParams{Caption="Stillwall event receiver"});
         // Some builds accept the modern GUID without sending an initial value.
         // Use the power snapshot until Windows delivers a change notification.
-        legacy=!Win.GetSystemPowerStatus(out var p)||p.Saver==1;
+        ReadPowerStatus();
         if(WTSQuerySessionInformation(0,-1,25,out var data,out var bytes)){
             try{locked=bytes>=20&&Marshal.ReadInt32(data)==1&&Marshal.ReadInt32(data,16)==0;}
             finally{WTSFreeMemory(data);}
         }
-        foreach(var guid in new[]{LegacySaver,EnergySaver,DisplayState,new Guid("5d3e9a59-e9d5-4b00-a6bd-ff34ff516548")}){
+        foreach(var guid in new[]{LegacySaver,EnergySaver,DisplayState,PowerSourceChanged}){
             var g=guid;var n=Win.RegisterPowerSettingNotification(Handle,ref g,0);if(n!=0)registrations.Add(n);
         }
         Win.WTSRegisterSessionNotification(Handle,0);
         callback=OnWinEvent;
+    }
+    void ReadPowerStatus()
+    {
+        if(!Win.GetSystemPowerStatus(out var status)){
+            legacy=true;
+            powerSource=PowerSource.Unknown;
+            return;
+        }
+        legacy=status.Saver==1;
+        bool charging=status.Battery!=255&&(status.Battery&8)!=0;
+        powerSource=status.AC==1||charging?PowerSource.External:
+            status.AC==0?PowerSource.Battery:PowerSource.Unknown;
     }
     public void ObserveCoverage(bool enable)
     {
@@ -106,13 +124,16 @@ sealed class MonitorWindow : NativeWindow, IDisposable
             if(Marshal.ReadInt32(m.LParam,16)>=4){
                 int state=Marshal.ReadInt32(m.LParam,20);
                 if(guid==LegacySaver)legacy=state!=0;else if(guid==EnergySaver)energy=state!=0;
+                else if(guid==PowerSourceChanged)powerSource=state switch{
+                    0=>PowerSource.External,1=>PowerSource.Battery,2=>PowerSource.Backup,_=>PowerSource.Unknown
+                };
                 else if(guid==DisplayState)off=state==0;
                 Changed?.Invoke();
             }
         }
         else if(m.Msg==0x2b1){if(m.WParam==7)locked=true;if(m.WParam==8)locked=false;Changed?.Invoke();}
         else if(m.Msg==0x007e || (uint)m.Msg==taskbar)Topology?.Invoke();
-        else if(m.Msg==0x218 && (m.WParam==7||m.WParam==18)){legacy=Win.GetSystemPowerStatus(out var p)&&p.Saver==1;Changed?.Invoke();}
+        else if(m.Msg==0x218 && (m.WParam==7||m.WParam==10||m.WParam==18)){ReadPowerStatus();Changed?.Invoke();}
         base.WndProc(ref m);
     }
     public void Dispose(){ObservePreview(0);ListenMouse(false);ListenSaverKeyboard(false);foreach(var h in hooks)if(h!=0)Win.UnhookWinEvent(h);

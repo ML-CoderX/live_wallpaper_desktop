@@ -250,7 +250,7 @@ sealed class StudioWindow:Window
         Toggle("Pause all displays when one is covered",state.PauseAllDisplays,v=>Change("set","pausealldisplays",v.ToString()));
         Toggle("Pause during remote sessions",state.RemotePause,v=>Change("set","remote",v.ToString()));
         page.Children.Add(Button("Application pause rules",async()=>{if(await Prompt("Process names, separated by commas",string.Join(",",state.PauseApps)) is string v)await Change("set","pauseapps",v);}));
-        page.Children.Add(Label("Energy Saver, a locked session, and a powered-off display automatically stop playback."));
+        page.Children.Add(Label("Energy Saver pauses wallpaper playback on battery. While plugged in or charging, playback follows the other rules, including display sleep and session lock."));
     }
     void SaverPage()
     {

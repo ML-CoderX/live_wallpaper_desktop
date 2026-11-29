@@ -128,13 +128,13 @@ sealed partial class Engine : ApplicationContext
             if(layer!=(parent,after))foreach(var k in outputs.Keys.ToArray())await Drop(k);
             (parent,after)=layer;refresh=false;
         }
-        bool observe=!saver&&!events.Saver&&!events.Locked&&!events.Off&&!s.Paused&&!s.ReducedMotion&&
+        bool observe=!saver&&!events.SaverPausesPlayback&&!events.Locked&&!events.Off&&!s.Paused&&!s.ReducedMotion&&
             screens.Any(d=>s.Assigned(Name(d))!=null);
         events.ObserveCoverage(observe);
         var windows=observe?Win.Windows():[];
         nint fg=Win.GetForegroundWindow();
         bool appRule=!saver&&((s.ForegroundPause&&!Win.Desktop(fg)&&fg!=0)||
-            (s.OnBatteryPause&&Win.GetSystemPowerStatus(out var power)&&power.AC==0)||
+            (s.OnBatteryPause&&events.OnBattery)||
             (s.PauseApps.Length>0&&s.PauseApps.Contains(Win.ForegroundProcess(fg),StringComparer.OrdinalIgnoreCase))||
             (s.RemotePause&&SystemInformation.TerminalServerSession)||
             (s.GamePause&&Win.SHQueryUserNotificationState(out int state)==0&&state==3));
@@ -164,11 +164,11 @@ sealed partial class Engine : ApplicationContext
             }
             if(!outputs.TryGetValue(key,out var surface)){
                 surface=new(key,id,bounds,scene,Library,s,saver,config);
-                try{surface.Attach(saver?preview:parent,after);outputs[key]=surface;if(saver&&preview==0&&s.SaverFade&&!events.Saver)surface.FadeIn();}catch{surface.Dispose();throw;}
+                try{surface.Attach(saver?preview:parent,after);outputs[key]=surface;if(saver&&preview==0&&s.SaverFade&&!events.SaverPausesPlayback)surface.FadeIn();}catch{surface.Dispose();throw;}
             }
             double covered=saver?0:Visibility.Fraction(new(bounds.X,bounds.Y,bounds.Width,bounds.Height),windows);
             coverage[key]=covered;
-            string reason=Visibility.Reason(events.Saver,events.Off,events.Locked,s.Paused,s.ReducedMotion,appRule,allCovered?1:covered,s.Coverage);
+            string reason=Visibility.Reason(events.SaverPausesPlayback,events.Off,events.Locked,s.Paused,s.ReducedMotion,appRule,allCovered?1:covered,s.Coverage);
             if(s.Layout!=Layout.PerDisplay&&reason=="visible"&&!surface.Live&&outputs.Values.FirstOrDefault(o=>o!=surface&&o.ItemId==id&&o.Live) is {} peer&&await peer.Position() is double position)
                 await surface.Seek(position);
             await surface.SetMode(reason,Volume(key));

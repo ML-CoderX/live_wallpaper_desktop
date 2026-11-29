@@ -23,7 +23,8 @@ sealed partial class Engine
             case "list":return Json(Library.Items());
             case "displays":return Json(Screen.AllScreens.Select((d,i)=>new{number=i+1,id=Name(d),primary=d.Primary,bounds=d.Bounds.ToString()}));
             case "devices":using(var e=new MMDeviceEnumerator())return Json(e.EnumerateAudioEndPoints(DataFlow.Render,DeviceState.Active).Select(d=>new{id=d.ID,name=d.FriendlyName}));
-            case "status":return Json(new{s.Layout,s.Paused,s.Coverage,s.Volume,energySaver=events.Saver,displayOff=events.Off,locked=events.Locked,
+            case "status":return Json(new{s.Layout,s.Paused,s.Coverage,s.Volume,energySaver=events.EnergySaving,
+                externalPower=events.ExternalPower,onBattery=events.OnBattery,saverPausesPlayback=events.SaverPausesPlayback,displayOff=events.Off,locked=events.Locked,
                 desktopAttached=parent!=0,screenSaver=saver,lastFault,audioCaptures=Signals.ActiveAudio,hardwareCollectors=Signals.ActiveHardware,
                 outputs=outputs.Values.Select(o=>new{o.DisplayId,o.ItemId,o.Reason,o.Live,o.Starts,o.Stops,error=o.Error??o.DesktopPictureError,parentWindowClass=Win.Class(Win.GetParent(o.Handle)),covered=coverage.GetValueOrDefault(o.DisplayId)})});
             case "settings":return Json(s);

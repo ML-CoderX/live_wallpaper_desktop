@@ -1,0 +1,18 @@
+{
+  "layout": "perDisplay",
+  "paused": false,
+  "coverage": 100,
+  "volume": 35,
+  "energySaver": true,
+  "externalPower": true,
+  "onBattery": false,
+  "saverPausesPlayback": false,
+  "displayOff": false,
+  "locked": false,
+  "desktopAttached": true,
+  "screenSaver": false,
+  "lastFault": null,
+  "audioCaptures": 0,
+  "hardwareCollectors": 0,
+  "outputs": []
+}

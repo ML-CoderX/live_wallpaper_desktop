@@ -10,7 +10,7 @@ static class Program
     [STAThread] static int Main(string[] args)
     {
         if(args.Length==0)return Unit();
-        if(args[0] is not ("bench" or "integration" or "visibility" or "urls" or "vlc")||args.Length<3)return 2;
+        if(args[0] is not ("bench" or "integration" or "visibility" or "urls" or "vlc" or "power" or "power-vlc")||args.Length<3)return 2;
         ApplicationConfiguration.Initialize();
         using var form=new Form{Text="Stillwall verification preview",ClientSize=new(640,360),StartPosition=FormStartPosition.CenterScreen};
         int code=0;
@@ -122,7 +122,53 @@ static partial class Bench
             var list=JsonSerializer.Deserialize<Item[]>(await Call("list"),Files.Json)!;
             var video=list.Single(i=>i.Pack.Title=="Chromatic current");var web=list.Single(i=>i.Pack.Title=="Tidal glass");
             var energy=new Guid("550e8400-e29b-41d4-a716-446655440000");
+            var source=new Guid("5d3e9a59-e9d5-4b00-a6bd-ff34ff516548");
+            Broadcast(host.Id,source,1);
+            Broadcast(host.Id,new Guid("e00958c0-c213-4ace-ac77-fecced2eeea5"),0);
             // Use a real child window and real renderers, without changing desktop assignments or system power settings.
+            if(mode is "power" or "power-vlc"){
+                if(mode=="power-vlc")await Call("set","videoplayer","vlc");
+                var display=new Guid("2b84c20e-ad23-4ddf-93db-05ffbd7efca5");
+                var transitions=new List<object>();
+                async Task Check(string name,string reason,bool live,bool external,bool saving,bool neverStarted=false){
+                    var output=await Wait(reason,live);
+                    var current=await Status();
+                    if(current.GetProperty("externalPower").GetBoolean()!=external||
+                       current.GetProperty("energySaver").GetBoolean()!=saving)
+                        throw new InvalidOperationException("Unexpected power state during "+name);
+                    int starts=output.GetProperty("starts").GetInt32();
+                    if(neverStarted&&starts!=0)throw new InvalidOperationException("A renderer launched on startup under battery saver.");
+                    transitions.Add(new{name,externalPower=external,energySaver=saving,reason,live,
+                        starts,stops=output.GetProperty("stops").GetInt32()});
+                    Console.WriteLine("PASS "+name);
+                }
+                Broadcast(host.Id,energy,2);
+                await Call("screensaver","select",video.Id);
+                await Call("screensaver","preview",form.Handle.ToInt64().ToString());
+                await Check("Starts static on battery with saver active","energy saver",false,false,true,neverStarted:true);
+                Broadcast(host.Id,source,0);
+                await Check("Plug in with saver still active","visible",true,true,true);
+                Broadcast(host.Id,source,1);
+                await Check("Unplug with saver still active","energy saver",false,false,true);
+                string still=Path.Combine(dir,"battery-still.png");
+                await Call("capture",still);
+                using(var frame=new Bitmap(still)){
+                    if(frame.Width<=1||frame.Height<=1)throw new InvalidOperationException("The battery still could not be read.");
+                }
+                Broadcast(host.Id,energy,0);
+                await Check("Turn saver off while on battery","visible",true,false,false);
+                Broadcast(host.Id,energy,1);
+                await Check("Turn saver on while on battery","energy saver",false,false,true);
+                Broadcast(host.Id,source,0);
+                await Check("Plug back in with saver still active","visible",true,true,true);
+                Broadcast(host.Id,display,0);
+                await Check("Display sleep still stops playback while plugged in","display off",false,true,true);
+                Broadcast(host.Id,display,1);
+                await Check("Display wake resumes while plugged in","visible",true,true,true);
+                Files.Write(Path.Combine(dir,"power-transitions.json"),transitions);
+                await Call("screensaver","stop");
+                return;
+            }
             if(mode is "integration" or "vlc"){await Integration(form,dir,install,video,web,host.Id,energy,Call,Status,Wait,mode=="vlc");return;}
             if(mode=="urls"){await Urls(form,dir,install,host.Id,energy,Call,Wait);return;}
             await Call("screensaver","select",video.Id);

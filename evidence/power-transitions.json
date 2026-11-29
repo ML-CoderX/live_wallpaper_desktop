@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Starts static on battery with saver active",
+    "externalPower": false,
+    "energySaver": true,
+    "reason": "energy saver",
+    "live": false,
+    "starts": 0,
+    "stops": 0
+  },
+  {
+    "name": "Plug in with saver still active",
+    "externalPower": true,
+    "energySaver": true,
+    "reason": "visible",
+    "live": true,
+    "starts": 1,
+    "stops": 0
+  },
+  {
+    "name": "Unplug with saver still active",
+    "externalPower": false,
+    "energySaver": true,
+    "reason": "energy saver",
+    "live": false,
+    "starts": 1,
+    "stops": 1
+  },
+  {
+    "name": "Turn saver off while on battery",
+    "externalPower": false,
+    "energySaver": false,
+    "reason": "visible",
+    "live": true,
+    "starts": 2,
+    "stops": 1
+  },
+  {
+    "name": "Turn saver on while on battery",
+    "externalPower": false,
+    "energySaver": true,
+    "reason": "energy saver",
+    "live": false,
+    "starts": 2,
+    "stops": 2
+  },
+  {
+    "name": "Plug back in with saver still active",
+    "externalPower": true,
+    "energySaver": true,
+    "reason": "visible",
+    "live": true,
+    "starts": 3,
+    "stops": 2
+  },
+  {
+    "name": "Display sleep still stops playback while plugged in",
+    "externalPower": true,
+    "energySaver": true,
+    "reason": "display off",
+    "live": false,
+    "starts": 3,
+    "stops": 3
+  },
+  {
+    "name": "Display wake resumes while plugged in",
+    "externalPower": true,
+    "energySaver": true,
+    "reason": "visible",
+    "live": true,
+    "starts": 4,
+    "stops": 3
+  }
+]

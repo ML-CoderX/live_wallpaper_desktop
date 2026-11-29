@@ -1,6 +1,6 @@
 # Stillwall
 
-Stillwall is a Windows 11 x64 wallpaper app. When Energy Saver turns on or a display becomes fully covered, the desktop host shows a retained bitmap and releases the live player. It restores video position and customization when playback resumes.
+Stillwall is a Windows 11 x64 wallpaper app. Energy Saver switches the wallpaper to a retained frame on battery power. Plugging in or charging allows animation even with Energy Saver on. A fully covered display switches to a retained frame on any power source. The host releases the player when playback stops and restores video position and customization when it resumes.
 
 When playback stops, Stillwall also sets the selected frame as that monitor's Windows background. Clearing the assignment or exiting Stillwall restores the previous Windows picture if Stillwall still owns the background.
 
@@ -9,7 +9,7 @@ When playback stops, Stillwall also sets the selected frame as that monitor's Wi
 1. Open **Stillwall-x64.msi** from the release artifacts, then launch **Stillwall** from Start.
 2. In **Library**, choose a display, select **Set video wallpaper**, and open your video. This copies the file into your library and applies it immediately. For an existing library item, choose **Apply** on its card. The confirmation shows whether the wallpaper is playing or why it is showing a still. **Chromatic current** is the bundled 1080p video.
 3. Drag in media or a `.wallpack`. Use **Project folder** for HTML projects with relative assets. The library copies the assets. Use a wallpaper's card menu to customize, rename, export, or remove it.
-4. Use **Playback** to set the coverage threshold. The default is 100%. Energy Saver, display sleep, and session lock take precedence. Closing Studio leaves the tray host running. **Exit** in the tray stops it.
+4. Use **Playback** to set the coverage threshold. The default is 100%. Enable **Pause on battery power** to use a still whenever the laptop is on battery, including with Energy Saver off. Display sleep and session lock pause playback on all power sources. Closing Studio leaves the tray host running. **Exit** in the tray stops it.
 
 The default installation includes mpv, WebView2 integration, the screensaver, and the offline depth model. Web wallpapers require the Microsoft Edge WebView2 Runtime. The VLC backend uses an installed 64-bit VLC 3 runtime. To include the optional CEF player at first installation, run `msiexec /i Stillwall-x64.msi ADDLOCAL=Desktop,Chromium`.
 
