@@ -1,0 +1,19 @@
+{
+  "results": [
+    "four desktop widgets over ordinary Windows wallpaper",
+    "Workspace changes pixels in the composed Windows desktop",
+    "Clock changes pixels in the composed Windows desktop",
+    "System changes pixels in the composed Windows desktop",
+    "GitHub changes pixels in the composed Windows desktop",
+    "local Git branch and cached GitHub calendar",
+    "layout and calendar range apply",
+    "live video and dashboard use independent windows",
+    "desktop icons remain above dashboard and video",
+    "two opaque tiled windows stop dashboard and video on their display",
+    "uncovering on battery with saver enabled keeps the overlay frozen",
+    "no dashboard samples or frame submissions and no audio capture while frozen",
+    "plugging in resumes the dashboard and video with saver still enabled",
+    "clearing a live wallpaper keeps its dashboard over Windows"
+  ],
+  "failure": null
+}

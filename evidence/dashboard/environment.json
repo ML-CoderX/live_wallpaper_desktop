@@ -1,0 +1,15 @@
+{
+  "windows": "26300.9974",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+  "logicalProcessors": 12,
+  "memory": 16852574208,
+  "monitors": [
+    {
+      "bounds": "{X=0,Y=0,Width=1920,Height=1080}",
+      "working": "{X=0,Y=0,Width=1920,Height=1020}"
+    }
+  ],
+  "plainWindowsBaselineSeconds": 30,
+  "totalMachineCpuPercent": 27.07565575547366,
+  "otherStillwallHosts": 0
+}

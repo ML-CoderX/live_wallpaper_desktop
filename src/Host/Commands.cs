@@ -28,6 +28,51 @@ sealed partial class Engine
                 desktopAttached=parent!=0,screenSaver=saver,lastFault,audioCaptures=Signals.ActiveAudio,hardwareCollectors=Signals.ActiveHardware,
                 outputs=outputs.Values.Select(o=>new{o.DisplayId,o.ItemId,o.Reason,o.Live,o.Starts,o.Stops,error=o.Error??o.DesktopPictureError,parentWindowClass=Win.Class(Win.GetParent(o.Handle)),covered=coverage.GetValueOrDefault(o.DisplayId)})});
             case "settings":return Json(s);
+            case "dashboard":
+                switch(Arg(1))
+                {
+                    case "status": return Json(dashboard.Status());
+                    case "enable":
+                        dashboard.Settings.Enabled=bool.Parse(Arg(2));
+                        if(dashboard.Settings.Enabled){windowsBackgrounds.Clear();refresh=true;}
+                        break;
+                    case "folder":
+                        string name=Arg(2);
+                        if(!DashboardSettings.FolderNames.Contains(name))throw new ArgumentException("Unknown shortcut.");
+                        if(Arg(3).Length==0)dashboard.Settings.Folders.Remove(name);
+                        else dashboard.Settings.Folders[name]=ExistingFolder(Arg(3));
+                        break;
+                    case "repository":
+                        string? repository=Arg(2).Length==0?null:ExistingFolder(Arg(2));
+                        if(repository!=null&&DashboardGit.Branch(repository)==null)throw new ArgumentException("Choose a Git working folder.");
+                        dashboard.Settings.Repository=repository;
+                        dashboard.Settings.Save();
+                        dashboard.RepositoryChanged();
+                        return "OK";
+                    case "move":
+                        if(!Enum.TryParse<DashboardWidget>(Arg(2),true,out var widget)||!Enum.IsDefined(widget))
+                            throw new ArgumentException("Unknown dashboard widget.");
+                        double x=double.Parse(Arg(3),CultureInfo.InvariantCulture),y=double.Parse(Arg(4),CultureInfo.InvariantCulture);
+                        var frame=DashboardSettings.Frame(widget);
+                        if(!double.IsFinite(x)||!double.IsFinite(y)||x<0||y<0||x+frame.Width>1.00000001||y+frame.Height>1.00000001)
+                            throw new ArgumentException("Keep the widget inside the usable desktop.");
+                        foreach(var other in Enum.GetValues<DashboardWidget>().Where(w=>w!=widget))
+                        {
+                            var origin=dashboard.Settings.Position(other);
+                            var size=DashboardSettings.Frame(other);
+                            if(x<origin.X+size.Width&&x+frame.Width>origin.X&&y<origin.Y+size.Height&&y+frame.Height>origin.Y)
+                                throw new ArgumentException("Choose a position clear of the other widgets.");
+                        }
+                        dashboard.Settings.Positions[widget]=new(x,y);
+                        break;
+                    case "reset": dashboard.Settings.Positions.Clear();break;
+                    case "months": dashboard.ChangeRange(int.Parse(Arg(2),CultureInfo.InvariantCulture));return "OK";
+                    case "connect": dashboard.Connect(Arg(2));return "OK";
+                    case "disconnect": dashboard.Disconnect();return "OK";
+                    case "refresh": dashboard.RefreshGitHub();return "OK";
+                    default: throw new ArgumentException("Unknown dashboard command.");
+                }
+                dashboard.Settings.Save();await Reconcile();return "OK";
             case "import":{
                 var item=await Imports.Add(Library,Arg(1),a.Contains("--trust-app"));return Json(item);}
             case "depth":{var item=await Task.Run(()=>Depth.Create(Library,Arg(1),a.ElementAtOrDefault(2)??Path.Combine(Files.Install,"Models","midas-small.onnx")));return Json(item);}
@@ -120,6 +165,11 @@ sealed partial class Engine
             default:throw new ArgumentException("Unknown command. Run wallctl help.");
         }
         s.Save();await Reconcile();return "OK";
+    }
+    static string ExistingFolder(string path)
+    {
+        string folder=Path.GetFullPath(path);
+        return Directory.Exists(folder)?folder:throw new DirectoryNotFoundException("Choose an existing folder.");
     }
     void SetOption(string key,string value)
     {

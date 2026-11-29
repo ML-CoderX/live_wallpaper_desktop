@@ -32,6 +32,8 @@ sealed class Surface : Form
     public Rectangle MonitorBounds=>monitor;
     public Rectangle SceneBounds=>scene;
     public string ConfigKey {get;}
+    public string? DashboardSource => !Live && File.Exists(frame) ? frame :
+        pack.Preview is string file ? Library.Inside(folder,file) : pack.Kind == Kind.Picture ? entry : null;
     public Surface(string display,string id,Rectangle monitor,Rectangle scene,Library library,Settings settings,bool saver,string configKey)
     {
         DisplayId=display;ItemId=id;IsSaver=saver;ConfigKey=configKey;this.monitor=monitor;this.scene=scene;this.settings=settings;

@@ -1,0 +1,61 @@
+{
+  "settings": {
+    "enabled": true,
+    "folders": {
+      "Projects": "C:\\Users\\SAAD\u0027S DEVICE\\Desktop\\projects\\lively_wallpaper\\.build\\qa-profiles\\aa3569960ce74eccb44c590876da8c8b\\repository"
+    },
+    "repository": "C:\\Users\\SAAD\u0027S DEVICE\\Desktop\\projects\\lively_wallpaper\\.build\\qa-profiles\\aa3569960ce74eccb44c590876da8c8b\\repository",
+    "months": 3,
+    "positions": {}
+  },
+  "connected": true,
+  "login": "fixture",
+  "updated": "2026-11-29T13:41:14.4609977\u002B00:00",
+  "error": null,
+  "branch": "main",
+  "running": false,
+  "samples": 2,
+  "submissions": 17,
+  "outputs": [
+    {
+      "displayId": "\\\\?\\DISPLAY#CMN1521#4\u0026264e896\u00264\u0026UID8388688#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+      "active": false,
+      "reason": "energy saver",
+      "accent": "#6B90A6",
+      "widgets": {
+        "Workspace": {
+          "x": 42,
+          "y": 184,
+          "width": 326,
+          "height": 479,
+          "hwnd": 5834222,
+          "submissions": 3
+        },
+        "Clock": {
+          "x": 730,
+          "y": 184,
+          "width": 461,
+          "height": 204,
+          "hwnd": 722784,
+          "submissions": 3
+        },
+        "System": {
+          "x": 1283,
+          "y": 184,
+          "width": 595,
+          "height": 204,
+          "hwnd": 8718096,
+          "submissions": 5
+        },
+        "GitHub": {
+          "x": 1283,
+          "y": 408,
+          "width": 595,
+          "height": 194,
+          "hwnd": 3147332,
+          "submissions": 4
+        }
+      }
+    }
+  ]
+}

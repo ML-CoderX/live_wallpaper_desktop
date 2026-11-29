@@ -31,7 +31,7 @@ public partial class StudioApp:Application
     public StudioApp(){UnhandledException+=(_,e)=>Program.Log(e.Exception.ToString());InitializeComponent();}
     protected override void OnLaunched(LaunchActivatedEventArgs args){try{window=new StudioWindow();window.Activate();}catch(Exception e){Program.Log(e.ToString());throw;}}
 }
-sealed class StudioWindow:Window
+sealed partial class StudioWindow:Window
 {
     readonly NavigationView nav=new(){IsBackButtonVisible=NavigationViewBackButtonVisible.Collapsed,IsBackEnabled=false,IsSettingsVisible=false,
         PaneDisplayMode=NavigationViewPaneDisplayMode.LeftCompact,OpenPaneLength=190,PaneTitle="Stillwall"};
@@ -43,13 +43,14 @@ sealed class StudioWindow:Window
     string T(string en,string hi)=>state.Language=="hi"?hi:en;
     public StudioWindow()
     {
+        if(Environment.GetCommandLineArgs().Contains("--dashboard"))current="Dashboard";
         Title="Stillwall";AppWindow.Resize(new SizeInt32(1040,740));
         Content=nav;body.Children.Add(notice);body.Children.Add(page);nav.Content=new ScrollViewer{Content=body};
-        foreach(var (name,glyph) in new[]{("Library",Symbol.Library),("Displays",Symbol.View),("Playback",Symbol.Play),("Settings",Symbol.Setting)}){
+        foreach(var (name,glyph) in new[]{("Library",Symbol.Library),("Displays",Symbol.View),("Playback",Symbol.Play),("Dashboard",Symbol.Home),("Settings",Symbol.Setting)}){
             nav.MenuItems.Add(new NavigationViewItem{Content=name,Tag=name,Icon=new SymbolIcon(glyph)});
         }
         nav.ItemInvoked+=async(_,e)=>{if(e.InvokedItemContainer?.Tag is string tag){current=tag;await Safe(Refresh);}};
-        nav.SelectedItem=nav.MenuItems[0];
+        nav.SelectedItem=nav.MenuItems.Cast<NavigationViewItem>().Single(item=>(string)item.Tag==current);
         nav.Loaded+=async(_,_)=>await Safe(Refresh);
         nav.AllowDrop=true;
         nav.DragOver+=(_,e)=>{if(e.DataView.Contains(StandardDataFormats.StorageItems))e.AcceptedOperation=DataPackageOperation.Copy;};
@@ -67,7 +68,7 @@ sealed class StudioWindow:Window
             items=JsonSerializer.Deserialize<Item[]>(await Call("list"),Files.Json)??[];
             monitors=JsonSerializer.Deserialize<JsonElement[]>(await Call("displays"))??[];
             nav.RequestedTheme=state.Theme switch{"light"=>ElementTheme.Light,"dark"=>ElementTheme.Dark,_=>ElementTheme.Default};
-            var labels=new[]{T("Library","संग्रह"),T("Displays","डिस्प्ले"),T("Playback","प्लेबैक"),T("Settings","सेटिंग्स")};
+            var labels=new[]{T("Library","संग्रह"),T("Displays","डिस्प्ले"),T("Playback","प्लेबैक"),T("Dashboard","डैशबोर्ड"),T("Settings","सेटिंग्स")};
             for(int i=0;i<labels.Length;i++)((NavigationViewItem)nav.MenuItems[i]).Content=labels[i];
             var selected=nav.MenuItems.Cast<NavigationViewItem>().Single(item=>(string)item.Tag==current);
             page.Children.Clear();page.Children.Add(new TextBlock{Text=current=="Library"?T("Wallpaper library","वॉलपेपर संग्रह"):(string)selected.Content,
@@ -75,6 +76,7 @@ sealed class StudioWindow:Window
             if(current=="Library")LibraryPage();
             else if(current=="Displays")await DisplaysPage();
             else if(current=="Playback")PlaybackPage();
+            else if(current=="Dashboard")await DashboardPage();
             else await SettingsPage();
         }finally{loading=false;}
     }

@@ -33,6 +33,8 @@ source.extend((root / "evidence").glob("*.txt"))
 for section in ("integration", "performance", "urls"):
     source.extend(p for p in (root / "evidence" / section).iterdir()
                   if p.name != "web-preview.mp4")
+source.extend((root / "evidence" / "dashboard").glob("*.json"))
+source.extend((root / "evidence" / "dashboard-display").glob("*.json"))
 archive(release / "Stillwall-source.zip", source, root)
 
 deliverables = [release / "Stillwall-x64.msi", release / "Stillwall-source.zip",

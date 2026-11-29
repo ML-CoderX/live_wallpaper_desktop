@@ -10,12 +10,13 @@ static class Program
     [STAThread] static int Main(string[] args)
     {
         if(args.Length==0)return Unit();
-        if(args[0] is not ("bench" or "integration" or "visibility" or "urls" or "vlc" or "power" or "power-vlc")||args.Length<3)return 2;
+        if(args[0] is not ("bench" or "integration" or "visibility" or "urls" or "vlc" or "power" or "power-vlc" or "dashboard" or "dashboard-bench" or "dashboard-display")||args.Length<3)return 2;
         ApplicationConfiguration.Initialize();
         using var form=new Form{Text="Stillwall verification preview",ClientSize=new(640,360),StartPosition=FormStartPosition.CenterScreen};
         int code=0;
         form.Shown+=async(_,_)=>{try{
             if(args[0]=="visibility")await VisibilityProbe.Run(form,Path.GetFullPath(args[1]),Path.GetFullPath(args[2]));
+            else if(args[0].StartsWith("dashboard"))await Bench.DashboardProbe(form,Path.GetFullPath(args[1]),Path.GetFullPath(args[2]),args[0]=="dashboard-bench",args[0]=="dashboard-display");
             else await Bench.Run(form,Path.GetFullPath(args[1]),Path.GetFullPath(args[2]),args[0]);}
             catch(Exception e){Console.Error.WriteLine(e);code=1;}finally{form.Close();}};
         Application.Run(form);return code;
@@ -86,11 +87,16 @@ static partial class Bench
         var data=new{mode,duration=sw.Elapsed.TotalSeconds,wholeMachineCpuPercent=100*cpu/(sw.Elapsed.TotalSeconds*Environment.ProcessorCount),peakWorkingSetBytes=peak,processes=names,samples};
         Files.Write(Path.Combine(dir,mode+".json"),data);Console.WriteLine(mode+" "+data.wholeMachineCpuPercent.ToString("F4")+"%");return data;
     }
-    static void Broadcast(int pid,Guid g,int state)
+    static nint Receiver(int pid)
     {
         nint hwnd=0;EnumWindows((h,_)=>{GetWindowThreadProcessId(h,out var p);if(p!=pid)return true;
             var text=new StringBuilder(128);GetWindowText(h,text,128);if(text.ToString()=="Stillwall event receiver"){hwnd=h;return false;}return true;},0);
         if(hwnd==0)throw new Exception("Test could not locate host power notification window.");
+        return hwnd;
+    }
+    static void Broadcast(int pid,Guid g,int state)
+    {
+        var hwnd=Receiver(pid);
         nint b=Marshal.AllocHGlobal(24);try{Marshal.StructureToPtr(g,b,false);Marshal.WriteInt32(b,16,4);Marshal.WriteInt32(b,20,state);SendMessage(hwnd,0x218,0x8013,b);}finally{Marshal.FreeHGlobal(b);}
     }
     public static async Task Run(Form form,string install,string dir,string mode)

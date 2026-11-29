@@ -14,7 +14,7 @@ sealed class MonitorWindow : NativeWindow, IDisposable
     Win.EventProc? previewCallback;
     nint previewHook;
     readonly uint taskbar=Win.RegisterWindowMessage("TaskbarCreated");
-    public event Action? Changed,Topology;
+    public event Action? Changed,Topology,WallpaperChanged;
     public event Action<int,Point,int>? Mouse;
     public event Action<int,int>? Key;
     public event Action? SaverDismiss;
@@ -133,6 +133,7 @@ sealed class MonitorWindow : NativeWindow, IDisposable
         }
         else if(m.Msg==0x2b1){if(m.WParam==7)locked=true;if(m.WParam==8)locked=false;Changed?.Invoke();}
         else if(m.Msg==0x007e || (uint)m.Msg==taskbar)Topology?.Invoke();
+        else if((m.Msg==0x1a && m.WParam==20) || m.Msg==0x0320)WallpaperChanged?.Invoke();
         else if(m.Msg==0x218 && (m.WParam==7||m.WParam==10||m.WParam==18)){ReadPowerStatus();Changed?.Invoke();}
         base.WndProc(ref m);
     }

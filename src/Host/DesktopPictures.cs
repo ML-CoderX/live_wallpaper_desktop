@@ -22,6 +22,7 @@ sealed class DesktopPictures
         Type.GetTypeFromCLSID(new Guid("C2CF3110-460E-4FC1-B9D0-8A1C0C9CC4BD"),true)!)!;
     static bool Same(string? a,string? b)=>string.Equals(a,b,StringComparison.OrdinalIgnoreCase);
     public IEnumerable<string> Displays=>assignments.Keys;
+    public string? Current(string display) => Desktop.GetWallpaper(display);
     public void Apply(Surface surface)
     {
         var display=surface.DisplayId;

@@ -13,6 +13,12 @@ When playback stops, Stillwall also sets the selected frame as that monitor's Wi
 
 The default installation includes mpv, WebView2 integration, Windows screensaver support through `wallctl screensaver`, and the offline depth model. Web wallpapers require the Microsoft Edge WebView2 Runtime. The VLC backend uses an installed 64-bit VLC 3 runtime. To include the optional CEF player at first installation, run `msiexec /i Stillwall-x64.msi ADDLOCAL=Desktop,Chromium`.
 
+## Developer Dashboard
+
+In Studio, open **Dashboard** and enable **Developer Dashboard**. It stays over your desktop when you switch between Windows backgrounds and Stillwall wallpapers. Use the same page to assign folder shortcuts, choose a Git working folder, and move or reset the four widgets. Desktop icons and the taskbar remain usable.
+
+Choose **Connect GitHub** to use your contribution calendar. A classic personal access token with no scopes can read public contributions. Stillwall encrypts the token for your Windows user and keeps the last retrieved calendar for offline use. **Disconnect** clears both. The dashboard pauses its live data updates along with the wallpaper on a covered display and when Energy Saver is active on battery.
+
 ## Automation and authoring
 
 Run `wallctl.exe` from the installation folder, normally `%LOCALAPPDATA%\Programs\Stillwall`. Studio and the CLI use the same per-user host. Display numbers come from `wallctl displays`. Wallpaper IDs come from `wallctl list`.
@@ -45,6 +51,10 @@ The published app is in `.build\app` and the MSI is in `artifacts`. For runtime 
 .\.build\check\Check.exe visibility .build/app evidence/integration
 .\.build\check\Check.exe urls .build/app evidence/urls
 .\.build\check\Check.exe bench .build/app evidence/performance
+.\scripts\test-dashboard.ps1 -Benchmark
+.\scripts\test-dashboard.ps1 -VerifyPixels
 ```
+
+The dashboard tests temporarily stop the existing Stillwall host, use an isolated test profile, and restart the original host afterward. Run the pixel check from the unlocked Windows desktop session.
 
 [Feature and performance evidence](evidence/REPORT.md) · [Component notices](notices/Components.md)

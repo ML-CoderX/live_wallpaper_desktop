@@ -14,6 +14,7 @@ if(args.Length==0||args[0] is "--help" or "help")
     export <id> <wallpack> | rename <id> <title> | remove <id> | library <new-folder>
     depth <photo> [MiDaS ONNX model] | snapshot <png> [display]
     set <setting> <value> | startup true|false
+    dashboard enable true|false | dashboard status | dashboard reset
     screensaver select <id> [display] | screensaver start|stop|register | exit
     Displays accept a 1-based number, primary, or a device ID.
     """);

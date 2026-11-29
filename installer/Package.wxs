@@ -1,5 +1,5 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
-  <Package Name="Stillwall" Manufacturer="Stillwall" Version="0.1.5" Scope="perUser" UpgradeCode="E6CB2B07-920B-4360-AFD3-467806EC4E92">
+  <Package Name="Stillwall" Manufacturer="Stillwall" Version="0.1.7" Scope="perUser" UpgradeCode="E6CB2B07-920B-4360-AFD3-467806EC4E92">
     <MajorUpgrade DowngradeErrorMessage="A newer version of Stillwall is installed."/>
     <Property Id="INSTALLFOLDER" Secure="yes">
       <RegistrySearch Id="FindInstalledDirectory" Root="HKCU" Key="Software\Stillwall" Name="InstallDirectory" Type="raw" Bitness="always64"/>

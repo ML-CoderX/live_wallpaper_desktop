@@ -1,0 +1,11 @@
+{
+  "controls": [
+    "Choose repository",
+    "Connect GitHub",
+    "Dashboard",
+    "Developer Dashboard",
+    "Edit layout"
+  ],
+  "allControlsFound": true,
+  "toggleReachedHost": true
+}

@@ -29,6 +29,8 @@ sealed partial class Engine : ApplicationContext
     readonly CancellationTokenSource stop=new();
     readonly Dictionary<string,Surface> outputs=new();
     readonly DesktopPictures desktopPictures=new();
+    readonly Dashboard dashboard=new(()=>Studio("--dashboard"));
+    readonly Dictionary<string,string?> windowsBackgrounds=new();
     readonly Dictionary<string,Form> blanks=new();
     readonly NotifyIcon tray;
     nint parent,after,preview;
@@ -49,14 +51,15 @@ sealed partial class Engine : ApplicationContext
         menu.Items.Add("Exit",null,async(_,_)=>{await Run(["exit"]);ExitThread();});
         tray=new(){Icon=SystemIcons.Application,Text="Stillwall",Visible=s.TrayVisible,ContextMenuStrip=menu};tray.DoubleClick+=(_,_)=>Studio();
         events.Changed+=Schedule;
-        events.Topology+=()=>{if(!saver)refresh=true;Schedule();};
-        events.Mouse+=(msg,pt,key)=>{if(s.Input)foreach(var surf in outputs.Values.Where(w=>w.Live&&w.MonitorBounds.Contains(pt)))surf.ForwardMouse(msg,pt,key);};
+        events.Topology+=()=>{if(!saver)refresh=true;windowsBackgrounds.Clear();Schedule();};
+        events.WallpaperChanged+=()=>{if(dashboard.Settings.Enabled){windowsBackgrounds.Clear();Schedule();}};
+        events.Mouse+=(msg,pt,key)=>{if(!dashboard.Mouse(msg,pt)&&s.Input)foreach(var surf in outputs.Values.Where(w=>w.Live&&w.MonitorBounds.Contains(pt)))surf.ForwardMouse(msg,pt,key);};
         events.Key+=(msg,vk)=>{if(s.Keyboard)foreach(var surf in outputs.Values.Where(w=>w.Live&&w.MonitorBounds.Contains(Cursor.Position)))surf.ForwardKey(msg,vk);};
         events.SaverDismiss+=()=>{if(saver&&preview==0&&Environment.TickCount64-saverStart>350)_=Run(["screensaver","dismiss"]);};
         debounce.Tick+=async(_,_)=>{debounce.Stop();await Sync();};
         Schedule();_=Listen();
     }
-    static void Studio()=>Process.Start(new ProcessStartInfo(Bus.Exe("Stillwall")){UseShellExecute=false});
+    static void Studio(string arguments="")=>Process.Start(new ProcessStartInfo(Bus.Exe("Stillwall"),arguments){UseShellExecute=false});
     void Schedule(){
         if(exiting)return;
         if(syncRunning){syncAgain=true;return;}
@@ -128,7 +131,7 @@ sealed partial class Engine : ApplicationContext
             (parent,after)=layer;refresh=false;
         }
         bool observe=!saver&&!events.SaverPausesPlayback&&!events.Locked&&!events.Off&&!s.Paused&&!s.ReducedMotion&&
-            screens.Any(d=>s.Assigned(Name(d))!=null);
+            (dashboard.Settings.Enabled||screens.Any(d=>s.Assigned(Name(d))!=null));
         events.ObserveCoverage(observe);
         var windows=observe?Win.Windows():[];
         nint fg=Win.GetForegroundWindow();
@@ -139,6 +142,8 @@ sealed partial class Engine : ApplicationContext
             (s.GamePause&&Win.SHQueryUserNotificationState(out int state)==0&&state==3));
         var wanted=new HashSet<string>();
         var blankDisplays=new HashSet<string>();
+        var dashboardDisplays=new HashSet<string>();
+        var raisedDisplays=new HashSet<string>();
         bool allCovered=s.PauseAllDisplays&&screens.Any(d=>Visibility.Fraction(new(d.Bounds.X,d.Bounds.Y,d.Bounds.Width,d.Bounds.Height),windows)>=s.Coverage/100d);
         Rectangle span=screens.Select(d=>d.Bounds).Aggregate(Rectangle.Union);
         if(preview!=0&&!Win.IsWindow(preview))EndSaver();
@@ -163,7 +168,7 @@ sealed partial class Engine : ApplicationContext
             }
             if(!outputs.TryGetValue(key,out var surface)){
                 surface=new(key,id,bounds,scene,Library,s,saver,config);
-                try{surface.Attach(saver?preview:parent,after);outputs[key]=surface;if(saver&&preview==0&&s.SaverFade&&!events.SaverPausesPlayback)surface.FadeIn();}catch{surface.Dispose();throw;}
+                try{surface.Attach(saver?preview:parent,after);outputs[key]=surface;raisedDisplays.Add(key);if(saver&&preview==0&&s.SaverFade&&!events.SaverPausesPlayback)surface.FadeIn();}catch{surface.Dispose();throw;}
             }
             double covered=saver?0:Visibility.Fraction(new(bounds.X,bounds.Y,bounds.Width,bounds.Height),windows);
             coverage[key]=covered;
@@ -180,12 +185,38 @@ sealed partial class Engine : ApplicationContext
         foreach(var key in desktopPictures.Displays.Where(k=>s.Assigned(k)==null).ToArray())desktopPictures.Release(key);
         foreach(var k in outputs.Keys.Except(wanted).ToArray())await Drop(k);
         foreach(var k in blanks.Keys.Except(blankDisplays).ToArray()){blanks[k].Dispose();blanks.Remove(k);}
-        events.ListenMouse((saver&&preview==0)||(!saver&&s.Input&&outputs.Values.Any(o=>o.Live)));
+        if(dashboard.Settings.Enabled&&!saver&&parent!=0)
+        {
+            foreach(var screen in screens)
+            {
+                string key=Name(screen);
+                var surface=outputs.GetValueOrDefault(key);
+                var bounds=screen.Bounds;
+                double covered=surface!=null?coverage.GetValueOrDefault(key):Visibility.Fraction(new(bounds.X,bounds.Y,bounds.Width,bounds.Height),windows);
+                string reason=Visibility.Reason(events.SaverPausesPlayback,events.Off,events.Locked,s.Paused,s.ReducedMotion,appRule,allCovered?1:covered,s.Coverage);
+                try
+                {
+                    string? source=surface?.DashboardSource;
+                    if(surface==null&&!windowsBackgrounds.TryGetValue(key,out source))
+                    {
+                        try { source=desktopPictures.Current(key); }
+                        catch(COMException) { source=null; }
+                        windowsBackgrounds[key]=source;
+                    }
+                    dashboard.Update(key,screen,parent,after,reason,source,surface?.Live==true,
+                        surface!=null?s.Fit:"cover",surface?.SceneBounds??bounds,raisedDisplays.Contains(key));
+                    dashboardDisplays.Add(key);
+                }
+                catch(Exception ex) { lastFault=ex.GetBaseException().Message;HostLog.Write("Dashboard: "+lastFault); }
+            }
+        }
+        dashboard.Retain(dashboardDisplays);
+        events.ListenMouse((saver&&preview==0)||(!saver&&(dashboard.Active||s.Input&&outputs.Values.Any(o=>o.Live))));
         events.ListenSaverKeyboard((saver&&preview==0)||(!saver&&s.Keyboard&&Win.Desktop(fg)&&outputs.Values.Any(o=>o.Live)));
     }
     protected override void ExitThreadCore()
     {
-        exiting=true;stop.Cancel();debounce.Dispose();tray.Visible=false;tray.Dispose();events.Dispose();
+        exiting=true;stop.Cancel();debounce.Dispose();tray.Visible=false;tray.Dispose();events.Dispose();dashboard.Dispose();
         foreach(var key in desktopPictures.Displays.ToArray())desktopPictures.Release(key);
         foreach(var surf in outputs.Values)surf.Dispose();
         foreach(var blank in blanks.Values)blank.Dispose();

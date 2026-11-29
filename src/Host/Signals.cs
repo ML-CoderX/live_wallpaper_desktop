@@ -20,8 +20,7 @@ sealed class Signals : IDisposable, IMMNotificationClient
     readonly string requestedEndpoint;
     readonly SynchronizationContext? ui=SynchronizationContext.Current;
     string? currentEndpoint;
-    ulong oldIdle,oldKernel,oldUser;
-    [DllImport("kernel32")] static extern bool GetSystemTimes(out ulong idle,out ulong kernel,out ulong user);
+    readonly HardwareUsage? usage;
     public Signals(string[] requested,Settings s,Action<string,object> send)
     {
         this.send=send;requestedEndpoint=s.AudioDevice;
@@ -29,7 +28,7 @@ sealed class Signals : IDisposable, IMMNotificationClient
             devices=new();devices.RegisterEndpointNotificationCallback(this);BindAudio();
         }catch(Exception e){HostLog.Write("Audio visualizer: "+e.Message);}
         if(requested.Contains("hardware")){
-            GetSystemTimes(out oldIdle,out oldKernel,out oldUser);
+            usage=new();
             system=new(){Interval=1000};system.Tick+=(_,_)=>Hardware();system.Start();Interlocked.Increment(ref ActiveHardware);
         }
         if(requested.Contains("music"))_=AttachMusic();
@@ -69,15 +68,12 @@ sealed class Signals : IDisposable, IMMNotificationClient
     }
     void Hardware()
     {
-        GetSystemTimes(out var i,out var k,out var u);
-        double total=(k-oldKernel)+(u-oldUser);
-        double cpu=total>0?1-(i-oldIdle)/total:0;oldIdle=i;oldKernel=k;oldUser=u;
-        var mem=Windows.System.Diagnostics.SystemDiagnosticInfo.GetForCurrentSystem().MemoryUsage.GetReport();
+        var (cpu,available,total)=usage!.Read();
         long received=0,sent=0;
         foreach(var link in NetworkInterface.GetAllNetworkInterfaces().Where(n=>n.OperationalStatus==OperationalStatus.Up&&n.NetworkInterfaceType!=NetworkInterfaceType.Loopback)){
             try{var counters=link.GetIPStatistics();received+=counters.BytesReceived;sent+=counters.BytesSent;}catch(NetworkInformationException){}
         }
-        send("hardware",new{cpu,availableBytes=mem.AvailableSizeInBytes,totalBytes=mem.TotalPhysicalSizeInBytes,networkReceivedBytes=received,networkSentBytes=sent});
+        send("hardware",new{cpu,availableBytes=available,totalBytes=total,networkReceivedBytes=received,networkSentBytes=sent});
     }
     async Task AttachMusic()
     {
